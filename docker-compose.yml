@@ -52,7 +52,7 @@ services:
       - videos:/data
       - ./clips:/clips:ro
     read_only: true
-    tmpfs: [/tmp]
+    tmpfs: ["/tmp:exec"]   # the voice unpacks a library there
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     logging: *logs
