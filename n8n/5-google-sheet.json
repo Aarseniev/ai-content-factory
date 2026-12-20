@@ -105,8 +105,8 @@
           "combinator": "and",
           "conditions": [
             {
-              "id": "1951321c-1261-5b8e-8911-568f82eeeb24",
-              "leftValue": "={{ !String($json['No.'] ?? '').trim() && !!String(($json.Topic ?? '') + ($json.Link ?? '')).trim() }}",
+              "id": "64379306-4fd8-5786-83f5-38405509b6ae",
+              "leftValue": "={{ !String($json.Number ?? '').trim() && !!String(($json.Topic ?? '') + ($json.Link ?? '')).trim() }}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",
@@ -171,7 +171,7 @@
           ],
           "value": {
             "row_number": "={{ $json.row_number }}",
-            "No.": "={{ $json.id }}"
+            "Number": "={{ $json.id }}"
           },
           "schema": [
             {
@@ -185,8 +185,8 @@
               "removed": false
             },
             {
-              "id": "No.",
-              "displayName": "No.",
+              "id": "Number",
+              "displayName": "Number",
               "type": "string",
               "required": false,
               "display": true,
@@ -275,10 +275,10 @@
         "columns": {
           "mappingMode": "defineBelow",
           "matchingColumns": [
-            "No."
+            "Number"
           ],
           "value": {
-            "No.": "={{ $json.id }}",
+            "Number": "={{ $json.id }}",
             "Topic": "={{ $json.topic }}",
             "Link": "={{ $json.link }}",
             "Status": "={{ $json.status }}",
@@ -290,8 +290,8 @@
           },
           "schema": [
             {
-              "id": "No.",
-              "displayName": "No.",
+              "id": "Number",
+              "displayName": "Number",
               "type": "string",
               "required": false,
               "display": true,

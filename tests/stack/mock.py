@@ -11,7 +11,7 @@ import urllib.parse
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-HEAD = ["No.", "Topic", "Link", "Status", "Title", "Script", "Goes out", "Posts", "Note"]
+HEAD = ["Number", "Topic", "Link", "Status", "Title", "Script", "Goes out", "Posts", "Note"]
 state = {"telegram": [], "videos": [], "callbacks": 0, "webhook": {}, "claude": [], "unknown": [], "down": [], "sheet": [HEAD], "sheet_writes": 0,
          "youtube": [], "instagram": [], "buffer": [], "polls": 0}
 ARTICLE = """<!doctype html><html><head><title>Why your tomatoes split</title></head><body><article><h1>Why your tomatoes split</h1>
@@ -138,7 +138,7 @@ class Api(BaseHTTPRequestHandler):
         if path == "/v1/messages":
             if "claude" in state["down"]:
                 self.answer({"type": "error", "error": {"type": "overloaded_error", "message": "Overloaded"}}, 529)
-            elif self.headers.get("x-api-key") != "test-claude-key":
+            elif login != "Bearer test-claude-key":
                 self.answer({"type": "error", "error": {"type": "authentication_error", "message": "bad key"}}, 401)
             else:
                 state["claude"].append(next(iter(body["output_config"]["format"]["schema"]["properties"])))

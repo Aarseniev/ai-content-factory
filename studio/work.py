@@ -11,7 +11,7 @@ import time
 from collections.abc import Callable
 from typing import Any
 
-from . import config, footage, render, sources, writer
+from . import config, footage, render, sources, voice, writer
 from .sources import Unusable
 
 log = logging.getLogger("studio")
@@ -65,6 +65,7 @@ def make(home: pathlib.Path, work: pathlib.Path, number: str, text: dict[str, An
     say("voice")
     closing = str(brand.get("closing") or "").strip()[:200]
     track = render.speech([s["say"] for s in scenes] + ([closing] if closing else []), brand)
+    voice.rest()
     say("video")
     r = render.build(track, pictures, brand, text.get("title", ""), work, bool(closing))
     key = secrets.token_hex(12)  # the address of the file can not be guessed

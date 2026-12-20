@@ -1,6 +1,10 @@
 """Speaks the script with Kokoro, an open voice model that runs on the server. It also tells when each word is spoken."""
 
+import contextlib
+import ctypes
 import functools
+import gc
+import logging
 import re
 import threading
 from typing import Any
@@ -13,6 +17,7 @@ RATE = 24000
 FRAME = 600  # the model counts time in steps of 600 samples
 LONGEST = 500
 LANGUAGES = {"British English": "en-gb", "American English": "en-us"}
+logging.getLogger("phonemizer").setLevel(logging.ERROR)
 one_at_a_time = threading.Lock()
 Word = tuple[str, float, float]
 
@@ -38,6 +43,15 @@ def engine() -> tuple[Any, Any, Any]:
     options = rt.SessionOptions()
     options.enable_cpu_mem_arena = False  # a little slower, but gives the memory back
     return rt.InferenceSession(config.VOICE_MODEL, options, providers=["CPUExecutionProvider"]), Tokenizer(), np.load(config.VOICES)
+
+
+def rest() -> None:
+    """Gives the memory of the voice back. FFmpeg needs it next, and small servers do not have room for both."""
+    with one_at_a_time:
+        engine.cache_clear()
+        gc.collect()
+        with contextlib.suppress(OSError, AttributeError):  # only Linux has this
+            ctypes.CDLL("libc.so.6").malloc_trim(0)
 
 
 def speak(text: str, voice: str = "bf_emma", language: str = "British English", speed: float = 1.0) -> tuple[np.ndarray, list[Word]]:

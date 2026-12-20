@@ -14,13 +14,14 @@ from . import config, voice
 
 log = logging.getLogger("studio")
 FPS = 30
+THREADS = "2"  # more threads need more memory
 PAUSE = 0.28  # seconds of silence between two scenes
 W, H = config.WIDTH, config.HEIGHT
 Track = tuple[np.ndarray, list[list[voice.Word]], list[float], list[float]]
 
 
 def ffmpeg(*args: str, where: pathlib.Path) -> None:
-    r = subprocess.run([config.FFMPEG, "-hide_banner", "-loglevel", "error", "-y", *args], cwd=where, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=900, check=False)
+    r = subprocess.run([config.FFMPEG, "-hide_banner", "-loglevel", "error", "-y", "-filter_threads", "1", *args], cwd=where, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=900, check=False)
     if r.returncode:
         log.error("FFmpeg: %s", r.stderr[-1500:])
         raise RuntimeError("The video could not be put together.")
@@ -95,7 +96,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 def picture(scene: int, found: dict[str, Any] | None, frames: int, brand: dict[str, str], folder: pathlib.Path) -> str:
     """One silent piece of video for one scene. Photos move by exactly one pixel per frame, which looks smooth."""
     out, size = f"part{scene}.mp4", f"{W}:{H}"
-    code = ["-an", "-r", str(FPS), "-frames:v", str(frames), "-c:v", "libx264", "-preset", config.PRESET, "-crf", "19", "-pix_fmt", "yuv420p", "-video_track_timescale", "15360", out]
+    code = ["-an", "-r", str(FPS), "-frames:v", str(frames), "-c:v", "libx264", "-preset", "ultrafast", "-crf", "16", "-threads", THREADS, "-pix_fmt", "yuv420p", "-video_track_timescale", "15360", out]
     try:
         if found and found["kind"] == "clip":
             ffmpeg("-stream_loop", "-1", "-i", found["path"], "-vf", f"scale={size}:force_original_aspect_ratio=increase,crop={size},setsar=1,fps={FPS}", *code, where=folder)
@@ -106,7 +107,7 @@ def picture(scene: int, found: dict[str, Any] | None, frames: int, brand: dict[s
             step = "n" if scene % 2 else f"{way}-n"
             wide = photo.width / photo.height > W / H * 1.15  # a wide photo moves along its side
             ImageOps.fit(photo, (W + way, H) if wide else (W, H + way), Image.Resampling.LANCZOS, centering=(0.5, 0.45)).save(folder / f"photo{scene}.png", compress_level=1)
-            ffmpeg("-loop", "1", "-framerate", str(FPS), "-i", f"photo{scene}.png", "-vf", f"format=gbrp,crop={size}:x='{step if wide else 0}':y='{0 if wide else step}':exact=1,setsar=1", *code, where=folder)
+            ffmpeg("-framerate", str(FPS), "-i", f"photo{scene}.png", "-vf", f"format=gbrp,loop=loop=-1:size=1,setpts=N/{FPS}/TB,crop={size}:x='{step if wide else 0}':y='{0 if wide else step}':exact=1,setsar=1", *code, where=folder)
             return out
     except (OSError, ValueError, RuntimeError, Image.DecompressionBombError) as e:
         log.warning("The picture of scene %s can not be used: %s", scene + 1, e)
@@ -148,8 +149,10 @@ def build(track: Track, pictures: list[dict[str, Any] | None], brand: dict[str, 
     (folder / "words.ass").write_text(captions(timed, starts, ends, brand, closing), encoding="utf-8")
     (folder / "fonts").mkdir(exist_ok=True)
     (folder / "fonts" / "captions.ttf").write_bytes((config.ROOT / "fonts" / "captions.ttf").read_bytes())
-    ffmpeg("-f", "concat", "-i", "parts.txt", "-i", "voice.wav", "-vf", "ass=words.ass:fontsdir=fonts", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000",
-           "-c:v", "libx264", "-preset", config.PRESET, "-crf", "21", "-maxrate", "12M", "-bufsize", "24M", "-pix_fmt", "yuv420p",
-           "-c:a", "aac", "-b:a", "128k", "-ac", "2", "-movflags", "+faststart", "-metadata", f"title={title}", "-shortest", "video.mp4", where=folder)
+    # Sound and picture in two steps: in one step FFmpeg needs twice the memory
+    ffmpeg("-i", "voice.wav", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000", "-c:a", "aac", "-b:a", "128k", "-ac", "2", "voice.m4a", where=folder)
+    ffmpeg("-f", "concat", "-i", "parts.txt", "-i", "voice.m4a", "-map", "0:v", "-map", "1:a", "-vf", "ass=words.ass:fontsdir=fonts",
+           "-c:v", "libx264", "-preset", config.PRESET, "-crf", "21", "-threads", THREADS, "-rc-lookahead", "15", "-maxrate", "12M", "-bufsize", "24M", "-pix_fmt", "yuv420p",
+           "-c:a", "copy", "-movflags", "+faststart", "-metadata", f"title={title}", "-shortest", "video.mp4", where=folder)
     ffmpeg("-ss", f"{min(1.0, ends[0] / 2):.2f}", "-i", "video.mp4", "-frames:v", "1", "-q:v", "3", "cover.jpg", where=folder)
     return {"seconds": round(ends[-1], 1), "starts": [round(s, 2) for s in starts]}
