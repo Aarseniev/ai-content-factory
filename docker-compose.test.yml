@@ -1,0 +1,23 @@
+# Only for the automated test. "mock" answers in place of Telegram, Google, Meta and Buffer under their real addresses
+# (with a test certificate), so the workflows run exactly as they are delivered. It also plays Claude and a blog.
+services:
+  n8n:
+    environment: {NODE_EXTRA_CA_CERTS: /certs/ca.pem}
+    volumes:
+      - ./tests/stack/out:/certs:ro
+      - ./tests/stack/out/n8n:/setup/n8n:ro
+      - ./tests/stack/out/config:/setup/config:ro
+  studio:
+    environment: {ANTHROPIC_BASE_URL: "http://mock", OPENVERSE_API: "http://mock", PLAIN_WEB: "1"}
+  caddy:
+    networks:
+      default:
+        aliases: [n8n.localhost]
+  mock:
+    image: python:3.14-alpine
+    command: python -u /test/mock.py
+    ports: ["127.0.0.1:8080:8080"]
+    volumes: ["./tests/stack:/test:ro"]
+    networks:
+      default:
+        aliases: [api.telegram.org, graph.facebook.com, oauth2.googleapis.com, sheets.googleapis.com, www.googleapis.com, api.buffer.com, uploads.buffer.com]

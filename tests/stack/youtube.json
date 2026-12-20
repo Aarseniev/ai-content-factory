@@ -1,0 +1,2 @@
+[{"id": "ContentYoutube01", "name": "Content: youtube", "type": "youTubeOAuth2Api", "data": {"clientId": "c", "clientSecret": "s",
+  "oauthTokenData": {"access_token": "t", "refresh_token": "r", "token_type": "Bearer", "expires_in": 3600, "scope": "https://www.googleapis.com/auth/youtube"}}}]

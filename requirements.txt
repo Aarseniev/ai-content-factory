@@ -1,0 +1,9 @@
+anthropic==2.23.0
+httpx2==2.18.1
+kokoro-onnx==0.4.7
+numpy==2.5.5
+onnxruntime==1.32.0
+pillow==13.0.0
+starlette==1.11.2
+trafilatura==2.4.0
+uvicorn==0.58.0

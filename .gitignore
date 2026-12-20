@@ -1,0 +1,13 @@
+.env
+.venv/
+data/
+backups/
+secrets/
+clips/*
+!clips/README.md
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.taste-skill/
+tests/stack/out/
+site/review.*

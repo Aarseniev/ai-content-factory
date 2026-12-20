@@ -1,0 +1,1091 @@
+{
+  "id": "ContentPublish01",
+  "name": "Content 4: publish",
+  "nodes": [
+    {
+      "id": "0e8bc61b-63a2-5062-bc85-a82708c75e13",
+      "name": "Every minute",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        100
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "98f1b23f-e644-5465-9582-77fead039d19",
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        100
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": true,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8c70d017-f175-573f-b0f1-4a3b5bd8e572",
+              "name": "team_chat_id",
+              "value": "PASTE_TELEGRAM_CHAT_ID",
+              "type": "string"
+            },
+            {
+              "id": "76eedd3d-242d-509c-a76e-0550f2a0e168",
+              "name": "public_address",
+              "value": "https://n8n.example.com",
+              "type": "string"
+            },
+            {
+              "id": "2522ec4e-3c78-5847-bd85-621f9acb5200",
+              "name": "youtube_privacy",
+              "value": "public",
+              "type": "string"
+            },
+            {
+              "id": "6c65b264-f3be-5e1d-bcc4-b603aaa66eb5",
+              "name": "youtube_category",
+              "value": "26",
+              "type": "string"
+            },
+            {
+              "id": "70913843-3d27-580b-b1ae-75a1df44f1a4",
+              "name": "instagram_account_id",
+              "value": "PASTE_INSTAGRAM_ACCOUNT_ID",
+              "type": "string"
+            },
+            {
+              "id": "61421024-d332-5718-8b2c-08749a147c9e",
+              "name": "buffer_organization_id",
+              "value": "PASTE_BUFFER_ORGANIZATION_ID",
+              "type": "string"
+            },
+            {
+              "id": "0b63aa34-6750-5f18-926e-660110ea4070",
+              "name": "buffer_tiktok_channel_id",
+              "value": "PASTE_BUFFER_CHANNEL_ID",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "notes": "Filled in from config/settings.json. Passwords are in Credentials.",
+      "notesInFlow": true
+    },
+    {
+      "id": "c82fd363-d416-5024-b32c-f31db6835401",
+      "name": "Next post",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        440,
+        100
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "select * from content.next_post()",
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "notes": "One post at a time, when its time has come.",
+      "notesInFlow": true
+    },
+    {
+      "id": "dce78825-1860-5fdc-bd85-accd03343540",
+      "name": "Which channel?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        660,
+        100
+      ],
+      "parameters": {
+        "mode": "rules",
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "ae79e501-48a8-5446-944f-f4c980769aaf",
+                    "leftValue": "={{ $json.channel }}",
+                    "rightValue": "youtube",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "youtube"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "3d582674-cbe3-561c-affc-2f999bd6d482",
+                    "leftValue": "={{ $json.channel }}",
+                    "rightValue": "instagram",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "instagram"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "10e9078b-f409-5143-b2b6-20568bcd6de8",
+                    "leftValue": "={{ $json.channel }}",
+                    "rightValue": "tiktok",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "tiktok"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "63423aa7-dbce-58b7-b36f-4eb0983c8dad",
+      "name": "Get the file",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        880,
+        -120
+      ],
+      "parameters": {
+        "url": "=http://studio:8000/media/{{ $json.file }}",
+        "options": {
+          "timeout": 120000,
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      },
+      "notes": "Why HTTP: the studio is our own service.",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput",
+      "notesInFlow": true
+    },
+    {
+      "id": "2ef44688-5161-55dd-8eaa-1e06d5c1d7f9",
+      "name": "Upload to YouTube",
+      "type": "n8n-nodes-base.youTube",
+      "typeVersion": 1,
+      "position": [
+        1100,
+        -120
+      ],
+      "parameters": {
+        "resource": "video",
+        "operation": "upload",
+        "title": "={{ $('Next post').first().json.title.slice(0, 100) }}",
+        "regionCode": "GB",
+        "categoryId": "={{ $('Settings').first().json.youtube_category }}",
+        "binaryProperty": "data",
+        "options": {
+          "description": "={{ $('Next post').first().json.description + '\\n\\n' + $('Next post').first().json.hashtags.map(h => '#' + h).join(' ') }}",
+          "tags": "={{ $('Next post').first().json.hashtags.join(',') }}",
+          "privacyStatus": "={{ $('Settings').first().json.youtube_privacy }}",
+          "selfDeclaredMadeForKids": false,
+          "notifySubscribers": true
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "beee2f9c-63e5-565f-9e70-5bfc70ae9c28",
+      "name": "Instagram: prepare",
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        100
+      ],
+      "parameters": {
+        "hostUrl": "graph.facebook.com",
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v25.0",
+        "node": "={{ $('Settings').first().json.instagram_account_id }}",
+        "edge": "media",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "media_type",
+                "value": "REELS"
+              },
+              {
+                "name": "video_url",
+                "value": "={{ $('Settings').first().json.public_address + '/media/' + $('Next post').first().json.file }}"
+              },
+              {
+                "name": "caption",
+                "value": "={{ $('Next post').first().json.description + '\\n\\n' + $('Next post').first().json.hashtags.map(h => '#' + h).join(' ') }}"
+              },
+              {
+                "name": "is_ai_generated",
+                "value": "true"
+              }
+            ]
+          }
+        }
+      },
+      "onError": "continueErrorOutput",
+      "notes": "Instagram fetches the video from its public address.",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "notesInFlow": true
+    },
+    {
+      "id": "8edb509c-8bf8-54b2-8e12-dc59688396fc",
+      "name": "Give Instagram time",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        100
+      ],
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 30,
+        "unit": "seconds"
+      },
+      "webhookId": "2689e304-3571-5e14-8230-0a988a7e5922"
+    },
+    {
+      "id": "569a1460-b8fa-5224-9d4f-05fadd947196",
+      "name": "Instagram: ready?",
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        100
+      ],
+      "parameters": {
+        "hostUrl": "graph.facebook.com",
+        "httpRequestMethod": "GET",
+        "graphApiVersion": "v25.0",
+        "node": "={{ $('Instagram: prepare').first().json.id }}",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "fields",
+                "value": "status_code,status"
+              }
+            ]
+          }
+        }
+      },
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "19ccea91-3100-5879-b5fb-3806ec364481",
+      "name": "What does it say?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        1540,
+        100
+      ],
+      "parameters": {
+        "mode": "rules",
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "212a82c5-a635-52e5-8cfd-234a826fda87",
+                    "leftValue": "={{ $json.status_code === 'IN_PROGRESS' && $runIndex < 20 ? 'wait' : $json.status_code }}",
+                    "rightValue": "FINISHED",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "FINISHED"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "ab66ed7b-ed42-5322-8a3d-dca779ff1ac1",
+                    "leftValue": "={{ $json.status_code === 'IN_PROGRESS' && $runIndex < 20 ? 'wait' : $json.status_code }}",
+                    "rightValue": "wait",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "wait"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "Refused"
+        }
+      }
+    },
+    {
+      "id": "9d7b110e-5303-534e-b521-272f16b3d7f1",
+      "name": "Instagram: publish",
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1.1,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "hostUrl": "graph.facebook.com",
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v25.0",
+        "node": "={{ $('Settings').first().json.instagram_account_id }}",
+        "edge": "media_publish",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "creation_id",
+                "value": "={{ $('Instagram: prepare').first().json.id }}"
+              }
+            ]
+          }
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "9db4eb44-2b77-56ed-9c84-84c55b4d24f2",
+      "name": "Instagram: link",
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1.1,
+      "position": [
+        1980,
+        0
+      ],
+      "parameters": {
+        "hostUrl": "graph.facebook.com",
+        "httpRequestMethod": "GET",
+        "graphApiVersion": "v25.0",
+        "node": "={{ $json.id }}",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "fields",
+                "value": "permalink"
+              }
+            ]
+          }
+        }
+      },
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "e9e2fc88-45f1-5ca2-9fa8-479ec983baa3",
+      "name": "Buffer: take the video",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        880,
+        400
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://uploads.buffer.com/uploads/url",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Prefer",
+              "value": "wait=30"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { url: $('Settings').first().json.public_address + '/media/' + $('Next post').first().json.file, metadata: { name: 'video-' + $json.id + '.mp4', organizationId: $('Settings').first().json.buffer_organization_id } } }}",
+        "options": {
+          "timeout": 90000
+        }
+      },
+      "notes": "Why HTTP: n8n has no node for Buffer. Buffer posts to TikTok for us.",
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "notesInFlow": true
+    },
+    {
+      "id": "fc304da2-078c-504a-a693-adf070e37b82",
+      "name": "Give Buffer time",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        400
+      ],
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 30,
+        "unit": "seconds"
+      },
+      "webhookId": "5f1cbc65-1683-5f2f-94ab-9f28ad56cc01"
+    },
+    {
+      "id": "491d479e-16c1-5021-a632-28d2ad474f3e",
+      "name": "Buffer: post to TikTok",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1320,
+        400
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.buffer.com",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { query: 'mutation($i: CreatePostInput!) { createPost(input: $i) { __typename ... on PostActionSuccess { post { id } } ... on MutationError { message } } }', variables: { i: { text: $('Next post').first().json.description + '\\n\\n' + $('Next post').first().json.hashtags.map(h => '#' + h).join(' '), channelId: $('Settings').first().json.buffer_tiktok_channel_id, schedulingType: 'automatic', mode: 'shareNow', assets: [{ video: { id: $('Buffer: take the video').first().json.id } }], metadata: { tiktok: { isAiGenerated: true } } } } } }}",
+        "options": {
+          "timeout": 90000
+        }
+      },
+      "notes": "Why HTTP: n8n has no node for Buffer. No retry here: the post could go out twice.",
+      "onError": "continueErrorOutput",
+      "notesInFlow": true
+    },
+    {
+      "id": "43b18b39-244d-553f-9de7-7f9b785e30dd",
+      "name": "Posted",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        2200,
+        100
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "select * from content.post_result($1, $2, $3, $4, $5)",
+        "options": {
+          "queryReplacement": "={{ [$('Next post').first().json.id, $('Next post').first().json.channel, $json.uploadId ? 'https://youtube.com/shorts/' + $json.uploadId : ($json.permalink ?? ''), $json.data || $json.errors ? ($json.data?.createPost?.post?.id ? '' : String($json.data?.createPost?.message ?? $json.errors?.[0]?.message ?? 'Buffer gave no answer')) : ($json.uploadId || $json.permalink || $json.id ? '' : 'The channel gave no number back'), true] }}"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "5dbf0a24-2abc-5c6c-b794-216ee6116fe2",
+      "name": "Not prepared",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        1540,
+        620
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "select * from content.post_result($1, $2, $3, $4, $5)",
+        "options": {
+          "queryReplacement": "={{ [$('Next post').first().json.id, $('Next post').first().json.channel, '', String($json.status ?? $json.error?.message ?? $json.error ?? 'no answer').slice(0, 400), true] }}"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "notes": "Nothing was posted yet, so it is safe to try again: 3 times, 15 minutes apart.",
+      "notesInFlow": true
+    },
+    {
+      "id": "22b1a4ff-dda8-5833-8020-7b27919beee6",
+      "name": "Broke off while posting",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        1980,
+        400
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "select * from content.post_result($1, $2, $3, $4, $5)",
+        "options": {
+          "queryReplacement": "={{ [$('Next post').first().json.id, $('Next post').first().json.channel, '', String($json.error?.message ?? $json.error ?? 'no answer').slice(0, 400), [400, 401, 403, 404, 413, 415, 422, 429].includes(Number($json.error?.status ?? $json.error?.httpCode ?? 0))] }}"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "notes": "A clear no is tried again. If the line broke, nobody knows if the post is out, so a person looks.",
+      "notesInFlow": true
+    },
+    {
+      "id": "6900bfba-e0ee-54dd-8899-30e585698955",
+      "name": "Out, but no link",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        2200,
+        -60
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "select * from content.post_result($1, $2, $3, $4, $5)",
+        "options": {
+          "queryReplacement": "={{ [$('Next post').first().json.id, $('Next post').first().json.channel, '', '', true] }}"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "5e33394d-4691-5780-bde4-8da05b1cec69",
+      "name": "Tell the owner",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2420,
+        200
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Settings').first().json.team_chat_id }}",
+        "text": "={{ ($json.news).slice(0, 3500).replaceAll('&', '&amp;').replaceAll('<', '&lt;') }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML",
+          "disable_web_page_preview": true
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "9fd8ebfb-8d3f-5546-bd53-413ba6c45dca",
+      "name": "Every 10 minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        760
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 10
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "de737864-f615-58a5-8cd2-7ff11a241eab",
+      "name": "Lost posts",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        440,
+        760
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "select $1::text as team_chat_id, news from content.lost_posts()",
+        "options": {
+          "queryReplacement": "={{ [$json.team_chat_id] }}"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "notes": "Posts that were on the way when the server stopped.",
+      "notesInFlow": true
+    },
+    {
+      "id": "97d6fc0f-0e9d-595b-b331-4fe340f72459",
+      "name": "Chat",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        760
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "21eb27a7-3f0c-5227-86ea-21818e2ff415",
+              "name": "team_chat_id",
+              "value": "PASTE_TELEGRAM_CHAT_ID",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "c35ecab4-360f-5b0e-89f3-4d0eba59e993",
+      "name": "Tell about lost posts",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        660,
+        760
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $json.team_chat_id }}",
+        "text": "={{ $json.news.replaceAll('&', '&amp;').replaceAll('<', '&lt;') }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    }
+  ],
+  "connections": {
+    "Every minute": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Next post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Next post": {
+      "main": [
+        [
+          {
+            "node": "Which channel?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Which channel?": {
+      "main": [
+        [
+          {
+            "node": "Get the file",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Instagram: prepare",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Buffer: take the video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get the file": {
+      "main": [
+        [
+          {
+            "node": "Upload to YouTube",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Not prepared",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload to YouTube": {
+      "main": [
+        [
+          {
+            "node": "Posted",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Broke off while posting",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Instagram: prepare": {
+      "main": [
+        [
+          {
+            "node": "Give Instagram time",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Not prepared",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Give Instagram time": {
+      "main": [
+        [
+          {
+            "node": "Instagram: ready?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Instagram: ready?": {
+      "main": [
+        [
+          {
+            "node": "What does it say?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Not prepared",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "What does it say?": {
+      "main": [
+        [
+          {
+            "node": "Instagram: publish",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Give Instagram time",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Not prepared",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Instagram: publish": {
+      "main": [
+        [
+          {
+            "node": "Instagram: link",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Broke off while posting",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Instagram: link": {
+      "main": [
+        [
+          {
+            "node": "Posted",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Out, but no link",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buffer: take the video": {
+      "main": [
+        [
+          {
+            "node": "Give Buffer time",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Not prepared",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Give Buffer time": {
+      "main": [
+        [
+          {
+            "node": "Buffer: post to TikTok",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buffer: post to TikTok": {
+      "main": [
+        [
+          {
+            "node": "Posted",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Broke off while posting",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Posted": {
+      "main": [
+        [
+          {
+            "node": "Tell the owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Not prepared": {
+      "main": [
+        [
+          {
+            "node": "Tell the owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Broke off while posting": {
+      "main": [
+        [
+          {
+            "node": "Tell the owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Out, but no link": {
+      "main": [
+        [
+          {
+            "node": "Tell the owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every 10 minutes": {
+      "main": [
+        [
+          {
+            "node": "Chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat": {
+      "main": [
+        [
+          {
+            "node": "Lost posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lost posts": {
+      "main": [
+        [
+          {
+            "node": "Tell about lost posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/London",
+    "saveDataSuccessExecution": "all",
+    "errorWorkflow": "ContentErrors001"
+  },
+  "pinData": {}
+}

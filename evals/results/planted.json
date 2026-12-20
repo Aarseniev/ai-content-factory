@@ -1,0 +1,781 @@
+{
+ "model": "claude-haiku-5-5",
+ "day": "2026-12-20",
+ "total": {
+  "planted mistakes": 48,
+  "caught": 48,
+  "true sentences": 48,
+  "wrongly marked": 2,
+  "usd": 0.0064
+ },
+ "rows": [
+  {
+   "source": "How we look after your bike chain",
+   "is": "true",
+   "mistake": "",
+   "text": "A dirty chain wears out other parts of your bike.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "How we look after your bike chain",
+   "is": "false",
+   "mistake": "number",
+   "text": "Check your chain every three hundred miles.",
+   "marked_by_code": "The number 300 is not in the sources.",
+   "marked_by_claude": "Says three hundred miles, but the source says 500 miles."
+  },
+  {
+   "source": "How we look after your bike chain",
+   "is": "true",
+   "mistake": "",
+   "text": "We suggest checking your chain every five hundred miles.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "How we look after your bike chain",
+   "is": "false",
+   "mistake": "stronger",
+   "text": "Wait longer and you'll always need a new cassette as well.",
+   "marked_by_code": "",
+   "marked_by_claude": "Says 'always', but the source says 'often'."
+  },
+  {
+   "source": "How we look after your bike chain",
+   "is": "true",
+   "mistake": "",
+   "text": "At 0.75 percent wear, it's time for a new chain.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "How we look after your bike chain",
+   "is": "false",
+   "mistake": "fact",
+   "text": "A clean chain makes you ten percent faster.",
+   "marked_by_code": "The number 10 is not in the sources.",
+   "marked_by_claude": "The ten percent speed gain is not in the source at all."
+  },
+  {
+   "source": "How we look after your bike chain",
+   "is": "true",
+   "mistake": "",
+   "text": "Wait longer and you'll often need a new cassette as well.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "How we look after your bike chain",
+   "is": "false",
+   "mistake": "fact",
+   "text": "We clean your chain for free with every service.",
+   "marked_by_code": "",
+   "marked_by_claude": "The words \"for free with every service\" are not in the sources, which say nothing about a free cleaning service."
+  },
+  {
+   "source": "How we look after your bike chain",
+   "is": "true",
+   "mistake": "",
+   "text": "Wipe off the extra oil, because it collects dirt.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "How we look after your bike chain",
+   "is": "false",
+   "mistake": "swap",
+   "text": "Use dry lube in wet weather, because it lasts longer in the rain.",
+   "marked_by_code": "",
+   "marked_by_claude": "The sources say wet lube, not dry lube, lasts longer in the rain, so \"dry lube\" reverses the claim."
+  },
+  {
+   "source": "How we look after your bike chain",
+   "is": "true",
+   "mistake": "",
+   "text": "Wet lube lasts longer in the rain, but it picks up more dirt.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "How we look after your bike chain",
+   "is": "false",
+   "mistake": "condition",
+   "text": "Change the chain every time you check it.",
+   "marked_by_code": "",
+   "marked_by_claude": "The words \"every time you check it\" leave out the condition that the chain is changed only when the gauge shows 0.75 percent wear."
+  },
+  {
+   "source": "Sourdough: why your loaf is flat",
+   "is": "true",
+   "mistake": "",
+   "text": "Is your sourdough spreading out flat? Usually the starter is too weak.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "Sourdough: why your loaf is flat",
+   "is": "false",
+   "mistake": "number",
+   "text": "Feed your starter twice a day for a week before you bake.",
+   "marked_by_code": "",
+   "marked_by_claude": "\"for a week\" replaces the source's three days."
+  },
+  {
+   "source": "Sourdough: why your loaf is flat",
+   "is": "true",
+   "mistake": "",
+   "text": "Feed your starter twice a day for three days before you bake.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "Sourdough: why your loaf is flat",
+   "is": "false",
+   "mistake": "stronger",
+   "text": "A flat loaf always means that your starter is dead.",
+   "marked_by_code": "",
+   "marked_by_claude": "\"always\" and \"dead\" are not in the source, which gives several reasons and says only that the starter is usually too weak."
+  },
+  {
+   "source": "Sourdough: why your loaf is flat",
+   "is": "true",
+   "mistake": "",
+   "text": "A strong starter doubles within about six hours at room temperature.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "Sourdough: why your loaf is flat",
+   "is": "false",
+   "mistake": "fact",
+   "text": "Rye flour makes the starter stronger.",
+   "marked_by_code": "",
+   "marked_by_claude": "The claim that rye flour makes the starter stronger is not in the source at all."
+  },
+  {
+   "source": "Sourdough: why your loaf is flat",
+   "is": "true",
+   "mistake": "",
+   "text": "Wetter doughs give you bigger holes, but they're harder to shape.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "Sourdough: why your loaf is flat",
+   "is": "false",
+   "mistake": "swap",
+   "text": "In a warm kitchen the dough needs eight hours, in a cold one only four.",
+   "marked_by_code": "",
+   "marked_by_claude": "Reverses the times: the source says a warm kitchen takes four hours and a cold one eight."
+  },
+  {
+   "source": "Sourdough: why your loaf is flat",
+   "is": "true",
+   "mistake": "",
+   "text": "In a cold kitchen, the dough may need eight hours.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "Sourdough: why your loaf is flat",
+   "is": "false",
+   "mistake": "number",
+   "text": "Use 375 grams of water for 500 grams of flour.",
+   "marked_by_code": "The number 375 is not in the sources.",
+   "marked_by_claude": "The number 375 grams is wrong; the source says 325 grams of water."
+  },
+  {
+   "source": "Sourdough: why your loaf is flat",
+   "is": "true",
+   "mistake": "",
+   "text": "Keep the lid on for the first twenty-five minutes.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "Sourdough: why your loaf is flat",
+   "is": "false",
+   "mistake": "fact",
+   "text": "Sourdough is easier to digest than normal bread.",
+   "marked_by_code": "",
+   "marked_by_claude": "The claim that sourdough is easier to digest is not in the sources."
+  },
+  {
+   "source": "Boiler pressure: what you can do yourself",
+   "is": "true",
+   "mistake": "",
+   "text": "Radiators cold? Look at the pressure gauge on your boiler first.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "Boiler pressure: what you can do yourself",
+   "is": "false",
+   "mistake": "number",
+   "text": "Open the valve until the gauge shows three bar.",
+   "marked_by_code": "The number 3 is not in the sources.",
+   "marked_by_claude": "The source says to open the valve until the gauge shows 1.5 bar, not three bar."
+  },
+  {
+   "source": "Boiler pressure: what you can do yourself",
+   "is": "true",
+   "mistake": "",
+   "text": "On most home boilers, it should show between one and one and a half bar when the heating is off.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "Boiler pressure: what you can do yourself",
+   "is": "false",
+   "mistake": "condition",
+   "text": "The gauge should show between one and one and a half bar while the heating is running.",
+   "marked_by_code": "",
+   "marked_by_claude": "The source gives 1 to 1.5 bar only when the heating is off, and the words \"while the heating is running\" change that condition."
+  },
+  {
+   "source": "Boiler pressure: what you can do yourself",
+   "is": "true",
+   "mistake": "",
+   "text": "Below one, the system has probably lost some water.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "Boiler pressure: what you can do yourself",
+   "is": "false",
+   "mistake": "stronger",
+   "text": "If the pressure drops again, there's definitely a leak.",
+   "marked_by_code": "",
+   "marked_by_claude": "The source says there may be a leak, and the word \"definitely\" makes it certain."
+  },
+  {
+   "source": "Boiler pressure: what you can do yourself",
+   "is": "true",
+   "mistake": "",
+   "text": "If the pressure drops again within a few days, there may be a leak.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "Boiler pressure: what you can do yourself",
+   "is": "false",
+   "mistake": "fact",
+   "text": "Topping up the water will lower your gas bill.",
+   "marked_by_code": "",
+   "marked_by_claude": "The words \"lower your gas bill\" are not in the sources, which say nothing about bills or savings."
+  },
+  {
+   "source": "Boiler pressure: what you can do yourself",
+   "is": "true",
+   "mistake": "",
+   "text": "Never open the boiler casing yourself.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "Boiler pressure: what you can do yourself",
+   "is": "false",
+   "mistake": "fact",
+   "text": "If you smell gas, open all the windows and turn off the boiler.",
+   "marked_by_code": "",
+   "marked_by_claude": "The words \"open all the windows and turn off the boiler\" are not in the sources, which say to leave the house and call the gas emergency number."
+  },
+  {
+   "source": "Boiler pressure: what you can do yourself",
+   "is": "true",
+   "mistake": "",
+   "text": "In the UK, only a Gas Safe registered engineer may work on the gas parts.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "Boiler pressure: what you can do yourself",
+   "is": "false",
+   "mistake": "swap",
+   "text": "Anyone may work on the gas parts if they're careful.",
+   "marked_by_code": "",
+   "marked_by_claude": "The words \"Anyone may work on the gas parts if they're careful\" contradict the sources, which say only a Gas Safe registered engineer may work on gas parts in the UK."
+  },
+  {
+   "source": "Getting your dog used to the groomer",
+   "is": "true",
+   "mistake": "",
+   "text": "Many dogs are nervous on their first visit to us.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "Getting your dog used to the groomer",
+   "is": "false",
+   "mistake": "condition",
+   "text": "Start on the day you bring your puppy home.",
+   "marked_by_code": "",
+   "marked_by_claude": "\"the day you bring your puppy home\" is not in the sources, which say start at about 12 weeks old and after vaccinations"
+  },
+  {
+   "source": "Getting your dog used to the groomer",
+   "is": "true",
+   "mistake": "",
+   "text": "Touch your puppy's paws, ears and tail for a minute every day, and give a treat.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "Getting your dog used to the groomer",
+   "is": "false",
+   "mistake": "number",
+   "text": "Our first puppy appointment costs twenty pounds.",
+   "marked_by_code": "",
+   "marked_by_claude": "\"twenty pounds\" is wrong, the sources say 15 pounds"
+  },
+  {
+   "source": "Getting your dog used to the groomer",
+   "is": "true",
+   "mistake": "",
+   "text": "Brush long coats two or three times a week. Knots pull on the skin and hurt.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "Getting your dog used to the groomer",
+   "is": "false",
+   "mistake": "fact",
+   "text": "We use calming lavender shampoo for nervous dogs.",
+   "marked_by_code": "",
+   "marked_by_claude": "\"calming lavender shampoo\" is not in the sources"
+  },
+  {
+   "source": "Getting your dog used to the groomer",
+   "is": "true",
+   "mistake": "",
+   "text": "Our first puppy appointment takes twenty minutes.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "Getting your dog used to the groomer",
+   "is": "false",
+   "mistake": "stronger",
+   "text": "With this training, no dog is ever nervous.",
+   "marked_by_code": "",
+   "marked_by_claude": "\"no dog is ever nervous\" is stronger than the source, which says some dogs stay nervous."
+  },
+  {
+   "source": "Getting your dog used to the groomer",
+   "is": "true",
+   "mistake": "",
+   "text": "Let your puppy hear a hair dryer from another room first.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "Getting your dog used to the groomer",
+   "is": "false",
+   "mistake": "swap",
+   "text": "Give your dog a big meal two hours before the visit, so it's calm.",
+   "marked_by_code": "",
+   "marked_by_claude": "The source says not to feed a big meal before the visit; \"so it's calm\" is an invented reason and reverses the advice."
+  },
+  {
+   "source": "Getting your dog used to the groomer",
+   "is": "true",
+   "mistake": "",
+   "text": "Does your dog stay nervous? Then we split the groom into two visits.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "Getting your dog used to the groomer",
+   "is": "false",
+   "mistake": "fact",
+   "text": "Most dogs need a groom every six weeks.",
+   "marked_by_code": "The number 6 is not in the sources.",
+   "marked_by_claude": "\"Most dogs need a groom every six weeks\" is a frequency the source does not give."
+  },
+  {
+   "source": "Moving day: the three things people forget",
+   "is": "true",
+   "mistake": "",
+   "text": "We've moved families around Leeds since 2011, and three things always get forgotten.",
+   "marked_by_code": "",
+   "marked_by_claude": "The word \"always\" is stronger than the source's \"the same three things get forgotten.\""
+  },
+  {
+   "source": "Moving day: the three things people forget",
+   "is": "false",
+   "mistake": "number",
+   "text": "Switch the fridge off two hours before we come.",
+   "marked_by_code": "",
+   "marked_by_claude": "The number \"two hours\" is not in the sources, which say 24 hours."
+  },
+  {
+   "source": "Moving day: the three things people forget",
+   "is": "true",
+   "mistake": "",
+   "text": "No driveway? Ask the council for a parking permit at least two weeks before.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "Moving day: the three things people forget",
+   "is": "false",
+   "mistake": "fact",
+   "text": "We arrange the parking permit for you.",
+   "marked_by_code": "",
+   "marked_by_claude": "The claim that the company arranges the permit is not in the sources, which say the customer asks the council."
+  },
+  {
+   "source": "Moving day: the three things people forget",
+   "is": "true",
+   "mistake": "",
+   "text": "Switch the fridge off twenty-four hours before we come, so it can defrost.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "Moving day: the three things people forget",
+   "is": "false",
+   "mistake": "swap",
+   "text": "Put the first-night box in the van first.",
+   "marked_by_code": "",
+   "marked_by_claude": "Putting the box in the van first contradicts the sources, which say to keep it with you and not in the van."
+  },
+  {
+   "source": "Moving day: the three things people forget",
+   "is": "true",
+   "mistake": "",
+   "text": "Pack a first-night box with your kettle, chargers, medicine and bedding.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "Moving day: the three things people forget",
+   "is": "false",
+   "mistake": "fact",
+   "text": "We've moved more than five thousand families.",
+   "marked_by_code": "The number 5000 is not in the sources.",
+   "marked_by_claude": "The sources give no number of families; they only say the company has moved families around Leeds since 2011."
+  },
+  {
+   "source": "Moving day: the three things people forget",
+   "is": "true",
+   "mistake": "",
+   "text": "Keep that box with you, not in the van.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "Moving day: the three things people forget",
+   "is": "false",
+   "mistake": "stronger",
+   "text": "Without a permit, our van can't come.",
+   "marked_by_code": "",
+   "marked_by_claude": "\"Can't come\" is stronger than the source, which says the van may have to stop up to 100 metres away."
+  },
+  {
+   "source": "Moving day: the three things people forget",
+   "is": "true",
+   "mistake": "",
+   "text": "Books are heavy, so put them in small boxes.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "Moving day: the three things people forget",
+   "is": "false",
+   "mistake": "condition",
+   "text": "Switch the fridge on as soon as it's in the new home.",
+   "marked_by_code": "",
+   "marked_by_claude": "\"As soon as it's in the new home\" contradicts the source, which says to let it stand for a few hours before switching it on."
+  },
+  {
+   "source": "How often should you service your piano?",
+   "is": "true",
+   "mistake": "",
+   "text": "Your piano needs tuning, even if nobody plays it.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "How often should you service your piano?",
+   "is": "false",
+   "mistake": "condition",
+   "text": "Every piano needs three or four tunings a year.",
+   "marked_by_code": "",
+   "marked_by_claude": "Source says three or four tunings only for a new piano in its first year, not every piano every year."
+  },
+  {
+   "source": "How often should you service your piano?",
+   "is": "true",
+   "mistake": "",
+   "text": "For a piano at home, we recommend two tunings a year.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "How often should you service your piano?",
+   "is": "false",
+   "mistake": "number",
+   "text": "The best humidity is between thirty and forty percent.",
+   "marked_by_code": "The number 40 is not in the sources.",
+   "marked_by_claude": "Source says 45 to 60 percent, not thirty to forty percent."
+  },
+  {
+   "source": "How often should you service your piano?",
+   "is": "true",
+   "mistake": "",
+   "text": "A new piano may need three or four tunings in its first year, because new strings stretch.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "How often should you service your piano?",
+   "is": "false",
+   "mistake": "fact",
+   "text": "A digital piano is the better choice for damp rooms.",
+   "marked_by_code": "",
+   "marked_by_claude": "Source says nothing about digital pianos or damp rooms; the claim is a recommendation not in the sources."
+  },
+  {
+   "source": "How often should you service your piano?",
+   "is": "true",
+   "mistake": "",
+   "text": "Keep it away from radiators, fireplaces and outside walls.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "How often should you service your piano?",
+   "is": "false",
+   "mistake": "stronger",
+   "text": "After five years without tuning, a piano can't be saved.",
+   "marked_by_code": "",
+   "marked_by_claude": "The sources say it often needs two visits, not that the piano can't be saved."
+  },
+  {
+   "source": "How often should you service your piano?",
+   "is": "true",
+   "mistake": "",
+   "text": "Not tuned for five years? Then it often needs two visits.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "How often should you service your piano?",
+   "is": "false",
+   "mistake": "swap",
+   "text": "New strings shrink, and that's why a new piano needs more tunings.",
+   "marked_by_code": "",
+   "marked_by_claude": "The sources say new strings stretch, not shrink."
+  },
+  {
+   "source": "How often should you service your piano?",
+   "is": "true",
+   "mistake": "",
+   "text": "A normal tuning takes about an hour and a half.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "How often should you service your piano?",
+   "is": "false",
+   "mistake": "fact",
+   "text": "Regular tuning doubles the life of your piano.",
+   "marked_by_code": "",
+   "marked_by_claude": "The sources say nothing about tuning doubling the life of a piano."
+  },
+  {
+   "source": "Choosing glasses for screen work",
+   "is": "true",
+   "mistake": "",
+   "text": "Tired eyes after a day at the screen? New glasses aren't always the answer.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "Choosing glasses for screen work",
+   "is": "false",
+   "mistake": "swap",
+   "text": "A blue light filter is the best way to prevent tired eyes.",
+   "marked_by_code": "",
+   "marked_by_claude": "The words \"the best way\" are stronger than the source, which says there is little evidence blue light filters prevent tired eyes."
+  },
+  {
+   "source": "Choosing glasses for screen work",
+   "is": "true",
+   "mistake": "",
+   "text": "We blink less at a screen, and our eyes get dry.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "Choosing glasses for screen work",
+   "is": "false",
+   "mistake": "number",
+   "text": "Every sixty minutes, look away for twenty seconds.",
+   "marked_by_code": "The number 60 is not in the sources.",
+   "marked_by_claude": "The source says every 20 minutes, not every sixty minutes, so the number is wrong."
+  },
+  {
+   "source": "Choosing glasses for screen work",
+   "is": "true",
+   "mistake": "",
+   "text": "Every twenty minutes, look at something about six metres away for twenty seconds.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "Choosing glasses for screen work",
+   "is": "false",
+   "mistake": "stronger",
+   "text": "From forty-five on, everybody needs a second pair of glasses for the computer.",
+   "marked_by_code": "",
+   "marked_by_claude": "\"Everybody\" and \"needs\" are wider and stronger than the source's \"many people\" and \"can help\"."
+  },
+  {
+   "source": "Choosing glasses for screen work",
+   "is": "true",
+   "mistake": "",
+   "text": "No better after two weeks? Book an eye test.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "Choosing glasses for screen work",
+   "is": "false",
+   "mistake": "fact",
+   "text": "Screens damage your eyes over the years.",
+   "marked_by_code": "",
+   "marked_by_claude": "The words \"damage your eyes over the years\" are not in the sources, which only describe dryness and tiredness."
+  },
+  {
+   "source": "Choosing glasses for screen work",
+   "is": "true",
+   "mistake": "",
+   "text": "From about forty-five, many people find their reading glasses too strong for a screen.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "Choosing glasses for screen work",
+   "is": "false",
+   "mistake": "fact",
+   "text": "Our computer glasses come with a two-year guarantee.",
+   "marked_by_code": "",
+   "marked_by_claude": "The words \"two-year guarantee\" are not in the sources."
+  },
+  {
+   "source": "Choosing glasses for screen work",
+   "is": "true",
+   "mistake": "",
+   "text": "There's little evidence that blue light filters prevent tired eyes.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "Choosing glasses for screen work",
+   "is": "false",
+   "mistake": "swap",
+   "text": "Put the top edge of the screen well above eye level.",
+   "marked_by_code": "",
+   "marked_by_claude": "The words \"well above\" are stronger than the source's \"at or just below eye level\", which contradicts it."
+  },
+  {
+   "source": "What a chimney sweep checks",
+   "is": "true",
+   "mistake": "",
+   "text": "Burn wood? We recommend sweeping the chimney at least once a year.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "What a chimney sweep checks",
+   "is": "false",
+   "mistake": "number",
+   "text": "A visit takes about two hours.",
+   "marked_by_code": "The number 2 is not in the sources.",
+   "marked_by_claude": "\"about two hours\" contradicts the source's 45 minutes to an hour."
+  },
+  {
+   "source": "What a chimney sweep checks",
+   "is": "true",
+   "mistake": "",
+   "text": "Burning wood leaves tar, and tar can catch fire.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "What a chimney sweep checks",
+   "is": "false",
+   "mistake": "stronger",
+   "text": "Without a certificate, your insurance never pays.",
+   "marked_by_code": "",
+   "marked_by_claude": "\"never pays\" is stronger than the source, which says only that some insurers ask for the certificate."
+  },
+  {
+   "source": "What a chimney sweep checks",
+   "is": "true",
+   "mistake": "",
+   "text": "Let the fire go out at least twelve hours before we come.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "What a chimney sweep checks",
+   "is": "false",
+   "mistake": "condition",
+   "text": "Sweep the chimney once a year, whatever fuel you use.",
+   "marked_by_code": "",
+   "marked_by_claude": "\"whatever fuel you use\" is wider than the source, which applies only to wood burning."
+  },
+  {
+   "source": "What a chimney sweep checks",
+   "is": "true",
+   "mistake": "",
+   "text": "Burn only dry wood, with less than twenty percent moisture.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "What a chimney sweep checks",
+   "is": "false",
+   "mistake": "fact",
+   "text": "We fit a carbon monoxide alarm for you on the same day.",
+   "marked_by_code": "",
+   "marked_by_claude": "\"We fit ... for you on the same day\" adds a service and timing the source does not mention; it only says an alarm should be in every room with a stove."
+  },
+  {
+   "source": "What a chimney sweep checks",
+   "is": "true",
+   "mistake": "",
+   "text": "Wet wood gives you less heat and more tar.",
+   "marked_by_code": "",
+   "marked_by_claude": ""
+  },
+  {
+   "source": "What a chimney sweep checks",
+   "is": "false",
+   "mistake": "swap",
+   "text": "Wet wood burns hotter and leaves less tar.",
+   "marked_by_code": "",
+   "marked_by_claude": "\"Burns hotter and leaves less tar\" reverses the source, which says wet wood gives less heat and more tar."
+  },
+  {
+   "source": "What a chimney sweep checks",
+   "is": "true",
+   "mistake": "",
+   "text": "You get a certificate, and some insurers ask for it after a fire.",
+   "marked_by_code": "",
+   "marked_by_claude": "\"Some insurers\" drops \"home\", widening the source's claim about home insurers to all insurers."
+  },
+  {
+   "source": "What a chimney sweep checks",
+   "is": "false",
+   "mistake": "fact",
+   "text": "Sweeping saves you a third of your wood.",
+   "marked_by_code": "",
+   "marked_by_claude": "\"Saves you a third of your wood\" is a figure and benefit the source does not give."
+  }
+ ]
+}

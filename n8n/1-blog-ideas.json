@@ -1,0 +1,292 @@
+{
+  "id": "ContentIdeas0001",
+  "name": "Content 1: ideas from the blog",
+  "nodes": [
+    {
+      "id": "7eb7491d-7994-51c3-943f-f75941634056",
+      "name": "Every 30 minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        100
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 30
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "6a54c19f-e519-52c1-a5b9-3cac0179c601",
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        100
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": true,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "475534a2-dd60-55dc-8d39-f933b63ffa23",
+              "name": "blog_feed",
+              "value": "https://aarseniev.github.io/ai-content-factory/blog/feed.xml",
+              "type": "string"
+            },
+            {
+              "id": "8c70d017-f175-573f-b0f1-4a3b5bd8e572",
+              "name": "team_chat_id",
+              "value": "PASTE_TELEGRAM_CHAT_ID",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "notes": "Filled in from config/settings.json. Passwords are in Credentials.",
+      "notesInFlow": true
+    },
+    {
+      "id": "6bbd4a5d-47d7-54cb-ad38-7d94a5777538",
+      "name": "Read the blog feed",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        440,
+        100
+      ],
+      "parameters": {
+        "url": "={{ $json.blog_feed }}",
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "323fb652-2777-542d-aca0-027fe3ba3a7d",
+      "name": "Last 14 days",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        660,
+        100
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c64f73d1-f278-5140-b5d9-8cf13bc64863",
+              "leftValue": "={{ DateTime.fromISO($json.isoDate) > $now.minus({ days: 14 }) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "notes": "Old articles are left alone at the first start.",
+      "notesInFlow": true
+    },
+    {
+      "id": "74dd71cf-fbd7-59ba-a094-e7ed0b5a0ee8",
+      "name": "Put it on the list",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        880,
+        100
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "select i.*, $2::text as title from content.add_idea($1::jsonb) i",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify({ key: 'blog:' + ($json.guid || $json.link), origin: 'blog', topic: $json.title, links: [$json.link], ask: true }), $json.title] }}"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "19145910-7027-5084-8f30-350e3349dc08",
+      "name": "New?",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        1100,
+        100
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "3e4b26ef-2400-5aa9-a482-193d2ee62501",
+              "leftValue": "={{ $json.is_new }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "9d5d5055-ab33-5fb0-b418-a02b9a782520",
+      "name": "Ask the owner",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1320,
+        100
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Settings').first().json.team_chat_id }}",
+        "text": "={{ ('New article: ' + $json.title + '\\n' + $json.link + '\\n\\nMake a short video from it?').slice(0, 3500).replaceAll('&', '&amp;').replaceAll('<', '&lt;') }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Make a video",
+                    "additionalFields": {
+                      "callback_data": "=make:{{ $json.id }}:1"
+                    }
+                  },
+                  {
+                    "text": "Skip",
+                    "additionalFields": {
+                      "callback_data": "=skip:{{ $json.id }}:1"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML",
+          "disable_web_page_preview": true
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    }
+  ],
+  "connections": {
+    "Every 30 minutes": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Read the blog feed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read the blog feed": {
+      "main": [
+        [
+          {
+            "node": "Last 14 days",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Last 14 days": {
+      "main": [
+        [
+          {
+            "node": "Put it on the list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Put it on the list": {
+      "main": [
+        [
+          {
+            "node": "New?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New?": {
+      "main": [
+        [
+          {
+            "node": "Ask the owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/London",
+    "saveDataSuccessExecution": "all",
+    "errorWorkflow": "ContentErrors001"
+  },
+  "pinData": {}
+}

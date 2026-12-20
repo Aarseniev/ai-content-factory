@@ -1,0 +1,99 @@
+{
+  "id": "ContentErrors001",
+  "name": "Content 6: error alerts",
+  "nodes": [
+    {
+      "id": "f3fb1ee7-2d22-506b-8be2-46048374e766",
+      "name": "Workflow failed",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        100
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "473573f8-4ab8-58a2-aabc-cf5a98cc02dc",
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        100
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": true,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8c70d017-f175-573f-b0f1-4a3b5bd8e572",
+              "name": "team_chat_id",
+              "value": "PASTE_TELEGRAM_CHAT_ID",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "notes": "Filled in from config/settings.json. Passwords are in Credentials.",
+      "notesInFlow": true
+    },
+    {
+      "id": "7b0b57eb-5ee0-5fe1-a9df-224e8ab48494",
+      "name": "Alert the owner",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        440,
+        100
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Settings').first().json.team_chat_id }}",
+        "text": "={{ ('Workflow failed: ' + $('Workflow failed').first().json.workflow.name + '\\nStep: ' + ($('Workflow failed').first().json.execution?.lastNodeExecuted || 'start') + '\\nError: ' + ($('Workflow failed').first().json.execution?.error?.message || $('Workflow failed').first().json.trigger?.error?.message || 'unknown') + '\\n' + ($('Workflow failed').first().json.execution?.url || '')).slice(0, 3500).replaceAll('&', '&amp;').replaceAll('<', '&lt;') }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML",
+          "disable_web_page_preview": true
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    }
+  ],
+  "connections": {
+    "Workflow failed": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Alert the owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/London",
+    "saveDataSuccessExecution": "all"
+  },
+  "pinData": {}
+}

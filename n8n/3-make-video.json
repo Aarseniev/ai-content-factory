@@ -1,0 +1,625 @@
+{
+  "id": "ContentMake00001",
+  "name": "Content 3: make the video",
+  "nodes": [
+    {
+      "id": "b75a0998-5acc-59c8-8bf8-86e286b34242",
+      "name": "Every minute",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        100
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "10d20ada-78bc-567c-982b-db6ed99cde9a",
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        100
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": true,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "403a547f-f5a4-5c25-bc0a-58ff80c6f124",
+              "name": "company",
+              "value": "Thistlecombe Garden Centre",
+              "type": "string"
+            },
+            {
+              "id": "896ec19f-274d-5fc6-acf3-aa552020d406",
+              "name": "about_company",
+              "value": "A family garden centre in the south west of England that sells plants, pots and tools and gives honest growing advice.",
+              "type": "string"
+            },
+            {
+              "id": "7801f9ef-509f-53a8-bbe4-9f798432d141",
+              "name": "last_line",
+              "value": "More growing tips at Thistlecombe Garden Centre.",
+              "type": "string"
+            },
+            {
+              "id": "e051b6f6-d0ec-5239-9ba9-f2b94dec1c23",
+              "name": "language",
+              "value": "British English",
+              "type": "string"
+            },
+            {
+              "id": "e1b2f96c-157a-5793-aacd-8ce5872d20b4",
+              "name": "voice",
+              "value": "bf_emma",
+              "type": "string"
+            },
+            {
+              "id": "f461e3b3-122b-5c88-af25-271600d0005f",
+              "name": "colour",
+              "value": "#1F4D3A",
+              "type": "string"
+            },
+            {
+              "id": "8e0eadd3-881e-52ca-ae3a-8511b1dc746f",
+              "name": "accent_colour",
+              "value": "#FFD166",
+              "type": "string"
+            },
+            {
+              "id": "8c70d017-f175-573f-b0f1-4a3b5bd8e572",
+              "name": "team_chat_id",
+              "value": "PASTE_TELEGRAM_CHAT_ID",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "notes": "Filled in from config/settings.json. Passwords are in Credentials.",
+      "notesInFlow": true
+    },
+    {
+      "id": "bafca230-75ec-567b-a946-3aef0cad9af2",
+      "name": "Next video",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        440,
+        100
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "select * from content.next_job()",
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "notes": "One at a time. Nothing comes out if there is no work.",
+      "notesInFlow": true
+    },
+    {
+      "id": "48c73ca3-5840-5657-9ecf-62e0cc716123",
+      "name": "Script is there?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        660,
+        100
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c18617dc-c364-5440-9768-cfd0d81fc137",
+              "leftValue": "={{ !!$json.script }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "notes": "After a crash the script is not written and paid twice.",
+      "notesInFlow": true
+    },
+    {
+      "id": "04d1b28b-247a-51a8-a599-3999fb1d0eb5",
+      "name": "Write the script",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        880,
+        240
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://studio:8000/script",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { topic: $json.topic, links: $json.links, wish: $json.wish, before: $json.before, brand: { company: $('Settings').first().json.company, about: $('Settings').first().json.about_company, closing: $('Settings').first().json.last_line, language: $('Settings').first().json.language, voice: $('Settings').first().json.voice, colour: $('Settings').first().json.colour, accent: $('Settings').first().json.accent_colour } } }}",
+        "options": {
+          "timeout": 480000
+        }
+      },
+      "onError": "continueErrorOutput",
+      "notes": "Why HTTP: our own service. It reads the links, writes the script with Claude and checks every sentence against the source.",
+      "notesInFlow": true
+    },
+    {
+      "id": "85b4ac28-3a2b-5721-831b-a8f4cc9b04b6",
+      "name": "Script saved",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        1100,
+        240
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "select * from content.save_script($1, $2, $3::jsonb)",
+        "options": {
+          "queryReplacement": "={{ [$('Next video').first().json.id, $('Next video').first().json.version, JSON.stringify($json)] }}"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "daedd9c9-6338-557c-8bd2-01037d721ea0",
+      "name": "Make the video",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1320,
+        100
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://studio:8000/video",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { number: $json.id + '-' + $json.version, script: $json.script, brand: { company: $('Settings').first().json.company, about: $('Settings').first().json.about_company, closing: $('Settings').first().json.last_line, language: $('Settings').first().json.language, voice: $('Settings').first().json.voice, colour: $('Settings').first().json.colour, accent: $('Settings').first().json.accent_colour } } }}",
+        "options": {
+          "timeout": 1500000
+        }
+      },
+      "onError": "continueErrorOutput",
+      "notes": "Why HTTP: our own service. Pictures, voice, captions and FFmpeg. Asked twice, it gives back the same video.",
+      "notesInFlow": true
+    },
+    {
+      "id": "a15afcec-9a4b-56d8-a42c-62c62880ea66",
+      "name": "Video saved",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        1540,
+        100
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "select * from content.save_video($1, $2, $3::jsonb)",
+        "options": {
+          "queryReplacement": "={{ [$('Next video').first().json.id, $('Next video').first().json.version, JSON.stringify($json)] }}"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "9087ab7d-c65e-5814-8c95-150efaf978bf",
+      "name": "Get the file",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1760,
+        100
+      ],
+      "parameters": {
+        "url": "=http://studio:8000/media/{{ $json.video.video }}",
+        "options": {
+          "timeout": 120000,
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      },
+      "notes": "Why HTTP: the studio is our own service.",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput",
+      "notesInFlow": true
+    },
+    {
+      "id": "531d12b6-900f-5cae-9d8a-6a8add0b018f",
+      "name": "Show it to the owner",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1980,
+        100
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendVideo",
+        "chatId": "={{ $('Settings').first().json.team_chat_id }}",
+        "binaryData": true,
+        "binaryPropertyName": "data",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "✅ Approve",
+                    "additionalFields": {
+                      "callback_data": "=approve:{{ $('Next video').first().json.id }}:{{ $('Next video').first().json.version }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Another version",
+                    "additionalFields": {
+                      "callback_data": "=again:{{ $('Next video').first().json.id }}:{{ $('Next video').first().json.version }}"
+                    }
+                  },
+                  {
+                    "text": "Stop",
+                    "additionalFields": {
+                      "callback_data": "=stop:{{ $('Next video').first().json.id }}:{{ $('Next video').first().json.version }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "parse_mode": "HTML",
+          "width": 1080,
+          "height": 1920,
+          "caption": "={{ (($('Video saved').first().json.script.problems?.length ? '⚠️ Please check: ' + $('Video saved').first().json.script.problems.map(p => (typeof p.where === 'number' ? 'scene ' + p.where : p.where) + ': ' + p.why).join(' ') + '\\n\\n' : '') + 'Video ' + $('Next video').first().json.id + ': ' + $('Video saved').first().json.script.title + '\\n\\n' + $('Video saved').first().json.script.description + '\\n' + $('Video saved').first().json.script.hashtags.map(h => '#' + h).join(' ') + '\\n\\nAnswer this message to say what should be different.').slice(0, 1000).replaceAll('&', '&amp;').replaceAll('<', '&lt;') }}"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "4050fc48-49d6-5a38-888b-ba983b7faf01",
+      "name": "Waits for the owner",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        2200,
+        100
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "select * from content.shown($1, $2, $3)",
+        "options": {
+          "queryReplacement": "={{ [$('Next video').first().json.id, $('Next video').first().json.version, $json.result.message_id] }}"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "a2024f4b-a6d1-5a1b-b014-e1c3bd2f4802",
+      "name": "Where it comes from",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2420,
+        100
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Settings').first().json.team_chat_id }}",
+        "text": "={{ ('Where each sentence comes from\\n\\n' + $json.script.scenes.map((s, i) => (i + 1) + '. ' + s.say + '\\n   « ' + s.quote + ' »').join('\\n') + '\\n\\n' + $json.script.sources.map(s => s.url).join('\\n')).slice(0, 3500).replaceAll('&', '&amp;').replaceAll('<', '&lt;') }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML",
+          "disable_web_page_preview": true
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "7f23340f-41ec-5bcd-8a16-eb520ba0db29",
+      "name": "Did not work",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        1540,
+        440
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "select * from content.making_failed($1, $2, $3, $4)",
+        "options": {
+          "queryReplacement": "={{ [$('Next video').first().json.id, $('Next video').first().json.version, String($json.error?.message ?? $json.error ?? 'no answer').slice(0, 500), Number($json.error?.status ?? $json.error?.httpCode ?? 0) === 422] }}"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "notes": "Tries again after 5, 20 and 45 minutes. A row comes out only if a person is needed.",
+      "notesInFlow": true
+    },
+    {
+      "id": "70485d50-1073-5d98-a0f2-02bee7efb963",
+      "name": "Needs a person",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1760,
+        440
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Settings').first().json.team_chat_id }}",
+        "text": "={{ ('Video ' + $json.id + ' can not be made: ' + $json.note + '\\n\\nTopic: ' + ($json.topic || '-')).slice(0, 3500).replaceAll('&', '&amp;').replaceAll('<', '&lt;') }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Try again",
+                    "additionalFields": {
+                      "callback_data": "=again:{{ $json.id }}:{{ $json.version }}"
+                    }
+                  },
+                  {
+                    "text": "Stop",
+                    "additionalFields": {
+                      "callback_data": "=stop:{{ $json.id }}:{{ $json.version }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML",
+          "disable_web_page_preview": true
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    }
+  ],
+  "connections": {
+    "Every minute": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Next video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Next video": {
+      "main": [
+        [
+          {
+            "node": "Script is there?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Script is there?": {
+      "main": [
+        [
+          {
+            "node": "Make the video",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Write the script",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write the script": {
+      "main": [
+        [
+          {
+            "node": "Script saved",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Did not work",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Script saved": {
+      "main": [
+        [
+          {
+            "node": "Make the video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Make the video": {
+      "main": [
+        [
+          {
+            "node": "Video saved",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Did not work",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Video saved": {
+      "main": [
+        [
+          {
+            "node": "Get the file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get the file": {
+      "main": [
+        [
+          {
+            "node": "Show it to the owner",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Did not work",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Show it to the owner": {
+      "main": [
+        [
+          {
+            "node": "Waits for the owner",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Did not work",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Waits for the owner": {
+      "main": [
+        [
+          {
+            "node": "Where it comes from",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Did not work": {
+      "main": [
+        [
+          {
+            "node": "Needs a person",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/London",
+    "saveDataSuccessExecution": "all",
+    "errorWorkflow": "ContentErrors001"
+  },
+  "pinData": {}
+}

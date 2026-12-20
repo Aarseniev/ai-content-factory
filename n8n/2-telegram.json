@@ -1,0 +1,281 @@
+{
+  "id": "ContentTelegram1",
+  "name": "Content 2: Telegram",
+  "nodes": [
+    {
+      "id": "4f5b11f1-680d-577c-8e5c-bf1348673bd6",
+      "name": "Telegram",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        100
+      ],
+      "parameters": {
+        "updates": [
+          "message",
+          "callback_query"
+        ],
+        "additionalFields": {}
+      },
+      "webhookId": "47efdf39-9167-54b1-b1e9-86061f4c8b92"
+    },
+    {
+      "id": "7f862b70-9171-5594-a6eb-09a70cbfb872",
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        100
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": true,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8c70d017-f175-573f-b0f1-4a3b5bd8e572",
+              "name": "team_chat_id",
+              "value": "PASTE_TELEGRAM_CHAT_ID",
+              "type": "string"
+            },
+            {
+              "id": "1fea4f22-c475-5874-afff-0763428d66b6",
+              "name": "timezone",
+              "value": "Europe/London",
+              "type": "string"
+            },
+            {
+              "id": "94439db8-1eaa-5c4a-87ce-30d62388c22f",
+              "name": "publish_days",
+              "value": "2,4,6",
+              "type": "string"
+            },
+            {
+              "id": "334d14c4-33fe-54e7-a264-a38778546684",
+              "name": "publish_times",
+              "value": "09:00",
+              "type": "string"
+            },
+            {
+              "id": "cc590308-f648-5014-927d-3733debd2dee",
+              "name": "channels",
+              "value": "youtube",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "notes": "Filled in from config/settings.json. Passwords are in Credentials.",
+      "notesInFlow": true
+    },
+    {
+      "id": "4cdaef24-6ea3-5f0e-a52f-3c613fbbad4e",
+      "name": "From the owner?",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        440,
+        100
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "98f1886d-981d-56f6-b283-6195a170c06c",
+              "leftValue": "={{ String(($json.message ?? $json.callback_query?.message)?.chat?.id) === $json.team_chat_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "notes": "Messages from all other chats are ignored.",
+      "notesInFlow": true
+    },
+    {
+      "id": "1d151016-8d40-5d93-aa0d-459f65315820",
+      "name": "Do it",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        660,
+        100
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "select * from content.incoming($1::jsonb)",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify({ update_id: $json.update_id, button: $json.callback_query?.data, text: $json.message?.text, reply_to: $json.message?.reply_to_message?.message_id, zone: $json.timezone, days: $json.publish_days.split(','), times: $json.publish_times.split(','), channels: $json.channels.split(',').filter(x => x) })] }}"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "5d4e16b7-652d-5bed-bf24-fee4646ecaea",
+      "name": "Answer",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        880,
+        100
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Settings').first().json.team_chat_id }}",
+        "text": "={{ ($json.answer).slice(0, 3500).replaceAll('&', '&amp;').replaceAll('<', '&lt;') }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML",
+          "disable_web_page_preview": true
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "1ceb9bc4-219f-599e-83a5-417b9debd7ca",
+      "name": "Was it a button?",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        880,
+        280
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "bf0a4c54-8cca-53d9-b4fc-910628c1905d",
+              "leftValue": "={{ !!$('Telegram').item.json.callback_query }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "3e62beba-90c4-5df3-8514-1f5bac2e62fb",
+      "name": "Button is done",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1100,
+        280
+      ],
+      "parameters": {
+        "resource": "callback",
+        "operation": "answerQuery",
+        "queryId": "={{ $('Telegram').item.json.callback_query.id }}",
+        "additionalFields": {}
+      },
+      "onError": "continueRegularOutput",
+      "notes": "Only stops the little clock on the button.",
+      "notesInFlow": true
+    }
+  ],
+  "connections": {
+    "Telegram": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "From the owner?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "From the owner?": {
+      "main": [
+        [
+          {
+            "node": "Do it",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Do it": {
+      "main": [
+        [
+          {
+            "node": "Answer",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Was it a button?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Was it a button?": {
+      "main": [
+        [
+          {
+            "node": "Button is done",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/London",
+    "saveDataSuccessExecution": "all",
+    "errorWorkflow": "ContentErrors001"
+  },
+  "pinData": {}
+}

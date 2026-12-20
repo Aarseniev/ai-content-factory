@@ -1,0 +1,30 @@
+{
+  "company": "Thistlecombe Garden Centre",
+  "about_company": "A family garden centre in the south west of England that sells plants, pots and tools and gives honest growing advice.",
+  "last_line": "More growing tips at Thistlecombe Garden Centre.",
+  "language": "British English",
+  "voice": "bf_emma",
+  "colour": "#1F4D3A",
+  "accent_colour": "#FFD166",
+  "blog_feed": "https://aarseniev.github.io/ai-content-factory/blog/feed.xml",
+  "team_chat_id": "PASTE_TELEGRAM_CHAT_ID",
+  "timezone": "Europe/London",
+  "publish_days": [
+    "2",
+    "4",
+    "6"
+  ],
+  "publish_times": [
+    "09:00"
+  ],
+  "channels": [
+    "youtube"
+  ],
+  "youtube_privacy": "public",
+  "youtube_category": "26",
+  "instagram_account_id": "PASTE_INSTAGRAM_ACCOUNT_ID",
+  "buffer_organization_id": "PASTE_BUFFER_ORGANIZATION_ID",
+  "buffer_tiktok_channel_id": "PASTE_BUFFER_CHANNEL_ID",
+  "public_address": "https://n8n.example.com",
+  "sheet_id": "PASTE_GOOGLE_SHEET_ID"
+}
