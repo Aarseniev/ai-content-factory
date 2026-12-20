@@ -30,7 +30,11 @@ def root(word: str) -> str:
 def names() -> list[str]:
     """What the company's own files show, for the writer."""
     found = (f for f in config.OWN_CLIPS.rglob("*") if f.suffix.lower() in PHOTOS | CLIPS) if config.OWN_CLIPS.is_dir() else ()
-    return sorted({" ".join(re.findall(r"[^\W\d_]+", f.stem)) for f in found})[:300]
+    return sorted({name(f) for f in found})[:300]
+
+
+def name(file: pathlib.Path) -> str:
+    return " ".join(re.findall(r"[^\W\d_]+", file.stem))
 
 
 def own(what: str) -> list[dict[str, Any]]:
@@ -149,11 +153,16 @@ def find(scenes: list[dict[str, Any]], folder: pathlib.Path) -> tuple[list[dict[
     used: set[str] = set()
     for i, (row, pick) in enumerate(zip(choices, picks, strict=True)):
         found = None
-        if pick and (name := row[pick - 1].get("url") or row[pick - 1]["file"]) not in used:
+        if pick and (where := row[pick - 1].get("url") or row[pick - 1]["file"]) not in used:
             with contextlib.suppress(Unusable, Later, OSError):
                 found = {**row[pick - 1], "path": str(fetch(row[pick - 1], folder, f"scene{i}"))}
-                used.add(name)
+                used.add(where)
         out.append(found)
+    for i, row in enumerate(choices):  # the writer asked for exactly this photo of the company, and it is still free
+        mine = next((c for c in row if not out[i] and c.get("file") and c["file"] not in used and not c.get("broken") and name(pathlib.Path(c["file"])).lower() == scenes[i]["show"].lower()), None)
+        if mine:
+            out[i] = {**mine, "path": mine["file"]}
+            used.add(mine["file"])
     for i, found in enumerate(out):
         if not found and (near := (out[i - 1] if i else None) or next((x for x in out[i + 1:] if x), None)):
             out[i] = {**near, "again": True}

@@ -116,13 +116,13 @@ def test_own_files_come_first_and_a_dead_search_is_no_problem(tmp_path, monkeypa
 
 
 def test_every_picture_is_chosen_once_and_gaps_are_filled(tmp_path, monkeypatch):
-    for n in ("straw.jpg", "pot.jpg"):
+    for n in ("straw.jpg", "pot.jpg", "old shed.jpg"):
         Image.new("RGB", (300, 400), "red").save(tmp_path / n)
     monkeypatch.setattr(config, "OWN_CLIPS", tmp_path)
     monkeypatch.setattr(footage, "openverse", lambda q: [])
     monkeypatch.setattr(footage, "ask", lambda *a, **k: ({"picks": [{"scene": 2, "shows": "", "pick": 1}, {"scene": 3, "shows": "", "pick": 1}, {"scene": 4, "shows": "", "pick": 9}, {"scene": 6, "shows": "", "pick": 1}]}, 0.001))
-    found, usd = footage.find([{"say": "x", "show": s} for s in ("sky", "straw", "straw", "sky", "sky", "pot")], tmp_path)
-    assert [f and (f["credit"], f.get("again", False)) for f in found] == [("straw.jpg", True), ("straw.jpg", False), ("straw.jpg", True), ("straw.jpg", True), ("straw.jpg", True), ("pot.jpg", False)] and usd == 0.001
+    found, usd = footage.find([{"say": "x", "show": s} for s in ("sky", "straw", "straw", "sky", "Old shed", "pot")], tmp_path)
+    assert [f and (f["credit"], f.get("again", False)) for f in found] == [("straw.jpg", True), ("straw.jpg", False), ("straw.jpg", True), ("straw.jpg", True), ("old shed.jpg", False), ("pot.jpg", False)] and usd == 0.001
 
 
 def test_captions_show_four_words_at_most():
