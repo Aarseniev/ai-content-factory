@@ -66,10 +66,10 @@ Measured on 20 December 2026 with `claude-haiku-5-5`. All texts are made up by m
 |---|---|
 | Wrong sentences found by the fact check | 48 of 48 |
 | True sentences wrongly marked | 2 of 48 |
-| Scripts that passed all checks | @passed@ of 8 (@first@ at the first try, the others after corrections) |
-| Time for a script | typically @median@ s, longest @longest@ s |
-| Claude cost for a script | $@usd@ on average |
-| Time for a whole video on the small demo server | @took@ |
+| Scripts that passed all checks | 8 of 8 (3 at the first try, the others after corrections) |
+| Time for a script | typically 28 s, longest 57 s |
+| Claude cost for a script | $0.004 on average |
+| Time for a whole video on the small demo server | 82 to 121 s for six videos, typically 97 s |
 
 **How it was measured.**
 

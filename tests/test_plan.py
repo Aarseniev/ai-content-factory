@@ -139,6 +139,14 @@ def test_failures_wait_longer_and_then_call_a_person(db):
     assert "another version" in tell(db, button=f"again:{v['id']}:1")
 
 
+def test_the_owner_reads_only_the_reason(db):
+    for said in (r'422 - "{\"error\":\"The page says \\\"no\\\".\"}"', '422 - {"error":"The page says no."}', "The page says no."):
+        tell(db, text="A https://example.com")
+        v = all_rows(db, "select * from next_job()")[0]
+        note = all_rows(db, "select * from making_failed(%s, %s, %s, true)", v["id"], v["version"], said)[0]["note"]
+        assert note.startswith("The page says") and note.endswith(".") and "{" not in note
+
+
 def test_a_lost_job_comes_back(db):
     tell(db, text="A https://example.com")
     v = all_rows(db, "select * from next_job()")[0]

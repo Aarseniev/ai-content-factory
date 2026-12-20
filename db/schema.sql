@@ -95,13 +95,15 @@ $$;
 -- Something did not work. final: trying again will not help. Returns a row only if a person has to know.
 create or replace function making_failed(p_id bigint, p_version int, p_why text, p_final boolean) returns setof videos language plpgsql as $$
 begin
+  -- n8n passes the answer of the studio on as: 422 - "{\"error\":\"The reason.\"}". A person gets only the reason.
+  p_why := left(coalesce(rtrim(substring(p_why from 'error\\*":\s*\\*"(.*)\\*"\s*}'), '\'), p_why), 500);
   return query update content.videos v set
     status = case when p_final or v.tries >= 4 then 'problem' else 'waiting' end,
     next_at = now() + make_interval(mins => v.tries * v.tries * 5),
-    note = left(p_why, 500)
+    note = p_why
   where v.id = p_id and v.version = p_version and v.status = 'making' and (p_final or v.tries >= 4) returning *;
   if not found then
-    update content.videos v set status = 'waiting', next_at = now() + make_interval(mins => v.tries * v.tries * 5), note = left(p_why, 500)
+    update content.videos v set status = 'waiting', next_at = now() + make_interval(mins => v.tries * v.tries * 5), note = p_why
     where v.id = p_id and v.version = p_version and v.status = 'making';
   end if;
 end $$;
