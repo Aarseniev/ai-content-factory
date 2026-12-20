@@ -23,12 +23,22 @@ CHOICES = 5
 Image.MAX_IMAGE_PIXELS = 80_000_000
 
 
+def root(word: str) -> str:
+    return word.removesuffix("s").removesuffix("e")  # tomatoes and tomato are the same
+
+
+def names() -> list[str]:
+    """What the company's own files show, for the writer."""
+    found = (f for f in config.OWN_CLIPS.rglob("*") if f.suffix.lower() in PHOTOS | CLIPS) if config.OWN_CLIPS.is_dir() else ()
+    return sorted({" ".join(re.findall(r"[^\W\d_]+", f.stem)) for f in found})[:300]
+
+
 def own(what: str) -> list[dict[str, Any]]:
     """Own files are found by their names: tomato-leaves.jpg fits "tomato leaves"."""
-    want = {w.rstrip("s") for w in re.findall(r"\w+", what.lower())}
+    want = {root(w) for w in re.findall(r"\w+", what.lower())}
     out = []
     for f in sorted(config.OWN_CLIPS.rglob("*")) if config.OWN_CLIPS.is_dir() else []:
-        hits = len(want & {w.rstrip("s") for w in re.findall(r"[^\W_]+", f.stem.lower())})
+        hits = len(want & {root(w) for w in re.findall(r"[^\W_]+", f.stem.lower())})
         if hits and f.suffix.lower() in PHOTOS | CLIPS:
             out.append((hits, {"kind": "clip" if f.suffix.lower() in CLIPS else "photo", "file": str(f), "from": "own files", "credit": f.name}))
     return [x for _, x in sorted(out, key=lambda p: -p[0])][:CHOICES]
@@ -111,7 +121,7 @@ def choose(scenes: list[dict[str, Any]], choices: list[list[dict[str, Any]]]) ->
         "You choose pictures for a short company video. Each row of the sheet is a scene, each numbered picture is a choice.",
         [{"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(out.getvalue()).decode()}},
          {"type": "text", "text": f"{lines}\n\nFor each scene pick the picture that shows what the voice talks about. Answer 0 if none fits, for example a wrong plant, a drawing, a document, "
-                                  "text or a logo in the picture, or a person's face as the main subject. A wrong picture is worse than none. Do not pick pictures that look almost the same for two scenes."}],
+                                  "text or a logo in the picture, or a person's face as the main subject. A wrong picture is worse than none. Use each photo for one scene only: where it fits best. Photos that look almost the same count as one."}],
         obj(picks={"type": "array", "items": obj(scene={"type": "integer"}, shows=words("What the best picture shows, in a few words"), pick={"type": "integer"})}))
     picks = {p["scene"]: p["pick"] for p in answer["picks"]}
     return [p if 1 <= (p := picks.get(i, 0)) <= len(row) and not row[p - 1].get("broken") else 0 for i, row in enumerate(choices, 1)], usd
@@ -128,21 +138,23 @@ def fetch(choice: dict[str, Any], folder: pathlib.Path, name: str) -> pathlib.Pa
 
 
 def find(scenes: list[dict[str, Any]], folder: pathlib.Path) -> tuple[list[dict[str, Any] | None], float]:
-    """One picture for each scene, or None: then the scene shows the colour of the company."""
-    choices: list[list[dict[str, Any]]] = []
-    seen: set[str] = set()
-    for s in scenes:
-        row = [c for c in search(s["show"]) if (c.get("url") or c["file"]) not in seen]
-        seen |= {c.get("url") or c["file"] for c in row}
-        choices.append(row)
+    """One picture for each scene. If nothing fits, the picture of the neighbour stays a little longer. None: the scene shows the colour of the company."""
+    choices = [search(s["show"]) for s in scenes]
     if not any(choices):
         return [None] * len(scenes), 0.0
     picks, usd = choose(scenes, choices)
     out: list[dict[str, Any] | None] = []
+    used: set[str] = set()
     for i, (row, pick) in enumerate(zip(choices, picks, strict=True)):
         found = None
-        if pick:
+        if pick and (name := row[pick - 1].get("url") or row[pick - 1]["file"]) not in used:
             with contextlib.suppress(Unusable, Later, OSError):
                 found = {**row[pick - 1], "path": str(fetch(row[pick - 1], folder, f"scene{i}"))}
+                used.add(name)
         out.append(found)
+    own_ones = list(out)
+    for i, found in enumerate(own_ones):
+        if not found:
+            near = own_ones[i - 1] if i else next(iter(own_ones[1:2]), None)
+            out[i] = {**near, "again": True} if near else None
     return out, usd

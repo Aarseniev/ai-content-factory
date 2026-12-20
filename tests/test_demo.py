@@ -19,7 +19,7 @@ def web(monkeypatch, tmp_path):
     monkeypatch.setattr(config, "DEMO", True)
     monkeypatch.setattr(config, "DEMO_ARTICLES", tmp_path / "a.json")
     monkeypatch.setattr(config, "DAILY_BUDGET_USD", 100)
-    monkeypatch.setattr(writer, "write", lambda topic, sources, brand, wish, before: {**script(), "problems": [], "tries": 1, "usd": 0.01, "got": [wish, before]})
+    monkeypatch.setattr(writer, "write", lambda topic, sources, brand, wish, before, photos: {**script(), "problems": [], "tries": 1, "usd": 0.01, "got": [wish, before]})
     monkeypatch.setattr(work, "video", lambda number, text, brand, say: say("voice") or {"video": f"{number}.x.mp4", "cover": "c.jpg", "seconds": 30, "starts": [0], "pictures": [], "usd": 0})
     demo.jobs.clear()
     demo.visits.clear()

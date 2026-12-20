@@ -14,7 +14,7 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse, Response
 from starlette.routing import Mount, Route
 
-from . import claude, config, work, writer
+from . import claude, config, footage, work, writer
 from .sources import Later, Unusable, tidy
 
 log = logging.getLogger("studio")
@@ -81,7 +81,7 @@ def run(job: dict[str, Any], wish: str, before: list[str] | None) -> None:
     began = time.time()
     try:
         job["stage"] = "script"
-        job["script"] = writer.write("", [job["source"]], BRAND, wish, before)
+        job["script"] = writer.write("", [job["source"]], BRAND, wish, before, footage.names())
         job["script_took"] = round(time.time() - began, 1)
         job["video"] = work.video(job["id"], job["script"], BRAND, lambda stage: job.update(stage=stage))
         job.update(stage="done", took=round(time.time() - began, 1))

@@ -26,7 +26,7 @@ def script(order: dict[str, Any]) -> dict[str, Any]:
     if not found:
         raise Unusable("There is no source. Please give a link to a page with the facts.")
     began = time.perf_counter()
-    r = writer.write(str(order.get("topic") or "")[:300], found, order.get("brand") or {}, str(order.get("wish") or ""), order.get("before"))
+    r = writer.write(str(order.get("topic") or "")[:300], found, order.get("brand") or {}, str(order.get("wish") or ""), order.get("before"), footage.names())
     log.info("script: %s scenes, %s tries, %s problems, %.1f s, $%.5f", len(r["scenes"]), r["tries"], len(r["problems"]), time.perf_counter() - began, r["usd"])
     return {**r, "sources": [{"url": s["url"], "title": s["title"]} for s in found]}
 
@@ -72,7 +72,7 @@ def make(home: pathlib.Path, work: pathlib.Path, number: str, text: dict[str, An
     names = {"video": f"{number}.{key}.mp4", "cover": f"{number}.{key}.jpg"}
     (work / "video.mp4").replace(home / names["video"])
     (work / "cover.jpg").replace(home / names["cover"])
-    used = [None if not p or p.get("failed") else {k: p.get(k) for k in ("credit", "page", "from")} for p in pictures]
+    used = [None if not p or p.get("failed") else {k: p.get(k) for k in ("credit", "page", "from", "again")} for p in pictures]
     done = {**names, **r, "bytes": (home / names["video"]).stat().st_size, "pictures": used, "without_picture": used.count(None), "usd": round(usd, 6), "took": round(time.perf_counter() - began, 1)}
     (home / "done.json").write_text(json.dumps(done, ensure_ascii=False), "utf-8")
     log.info("video %s: %s s long, made in %s s, %s scenes without a picture", number, r["seconds"], done["took"], done["without_picture"])
