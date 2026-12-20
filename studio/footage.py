@@ -123,7 +123,7 @@ def choose(scenes: list[dict[str, Any]], choices: list[list[dict[str, Any]]]) ->
         "You choose pictures for a short company video. Each row of the sheet is a scene, each numbered picture is a choice.",
         [{"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(out.getvalue()).decode()}},
          {"type": "text", "text": f"{lines}\n\nFor each scene pick the picture that shows what the voice talks about. Answer 0 if none fits, for example a wrong plant, a drawing, a document, "
-                                  "text or a logo in the picture, or a person's face as the main subject. A wrong picture is worse than none. Use each photo for one scene only: where it fits best. Photos that look almost the same count as one."}],
+                                  "text or a logo in the picture, or a person's face as the main subject. A wrong picture is worse than none. For S1 a picture of the general subject of the video is enough. Use each photo for one scene only: where it fits best. Photos that look almost the same count as one."}],
         obj(picks={"type": "array", "items": obj(scene={"type": "integer"}, shows=words("What the best picture shows, in a few words"), pick={"type": "integer"})}))
     picks = {p["scene"]: p["pick"] for p in answer["picks"]}
     return [p if 1 <= (p := picks.get(i, 0)) <= len(row) and not row[p - 1].get("broken") else 0 for i, row in enumerate(choices, 1)], usd
