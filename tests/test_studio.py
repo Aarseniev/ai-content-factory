@@ -111,6 +111,7 @@ def test_own_files_come_first_and_a_dead_search_is_no_problem(tmp_path, monkeypa
     monkeypatch.setattr(footage, "openverse", lambda q: (_ for _ in ()).throw(Later("down")))
     assert [c["credit"] for c in footage.search("tomato leaves")] == ["tomato-leaves.jpg", "tomato.jpg"]
     assert footage.names() == ["tomato", "tomato leaves", "watering can"] and footage.search("ripe tomatoes")
+    assert [c["credit"] for c in footage.search("sky", "Once the tomatoes colour")] == ["tomato-leaves.jpg", "tomato.jpg"]
     assert footage.search("watering cans")[0]["kind"] == "clip" and footage.search("notes") == []
 
 

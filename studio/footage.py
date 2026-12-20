@@ -78,8 +78,10 @@ def openverse(q: str) -> list[dict[str, Any]]:
     return out[:CHOICES]
 
 
-def search(q: str) -> list[dict[str, Any]]:
+def search(q: str, say: str = "") -> list[dict[str, Any]]:
+    """The choices for one scene: by the search words, and own files also by the longer words of the sentence."""
     out = own(q)
+    out += [c for c in own(" ".join(re.findall(r"\w{4,}", say))) if c not in out]
     for source in (pexels, openverse):
         if len(out) < CHOICES:
             try:
@@ -139,7 +141,7 @@ def fetch(choice: dict[str, Any], folder: pathlib.Path, name: str) -> pathlib.Pa
 
 def find(scenes: list[dict[str, Any]], folder: pathlib.Path) -> tuple[list[dict[str, Any] | None], float]:
     """One picture for each scene. If nothing fits, the picture of the neighbour stays a little longer. None: the scene shows the colour of the company."""
-    choices = [search(s["show"]) for s in scenes]
+    choices = [search(s["show"], s["say"]) for s in scenes]
     if not any(choices):
         return [None] * len(scenes), 0.0
     picks, usd = choose(scenes, choices)
