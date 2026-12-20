@@ -13,6 +13,7 @@ import numpy as np
 
 from . import config
 
+BREATH = 0.18  # seconds between two sentences
 RATE = 24000
 FRAME = 600  # the model counts time in steps of 600 samples
 LONGEST = 500
@@ -40,9 +41,7 @@ def engine() -> tuple[Any, Any, Any]:
     """Loaded once, at the first video."""
     import onnxruntime as rt
     from kokoro_onnx.tokenizer import Tokenizer
-    options = rt.SessionOptions()
-    options.enable_cpu_mem_arena = False  # a little slower, but gives the memory back
-    return rt.InferenceSession(config.VOICE_MODEL, options, providers=["CPUExecutionProvider"]), Tokenizer(), np.load(config.VOICES)
+    return rt.InferenceSession(config.VOICE_MODEL, providers=["CPUExecutionProvider"]), Tokenizer(), np.load(config.VOICES)
 
 
 def rest() -> None:
@@ -56,6 +55,21 @@ def rest() -> None:
 
 def speak(text: str, voice: str = "bf_emma", language: str = "British English", speed: float = 1.0) -> tuple[np.ndarray, list[Word]]:
     """Returns the sound and the words as (word, start, end) in seconds."""
+    parts: list[np.ndarray] = []
+    words: list[Word] = []
+    at = 0.0
+    for piece in re.split(r"(?<=[a-z][.!?])\s+(?=[A-Z])", text.strip()):  # sentence by sentence: long texts need much more memory
+        if parts:
+            parts.append(np.zeros(int(RATE * BREATH), dtype=np.float32))
+            at += BREATH
+        wave, said = sentence(piece, voice, language, speed)
+        parts.append(wave)
+        words += [(w, a + at, b + at) for w, a, b in said]
+        at += len(wave) / RATE
+    return np.concatenate(parts), words
+
+
+def sentence(text: str, voice: str, language: str, speed: float) -> tuple[np.ndarray, list[Word]]:
     with one_at_a_time:
         session, _, voices = engine()
         lang = LANGUAGES.get(language, "en-gb")

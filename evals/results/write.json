@@ -5,195 +5,196 @@
   "scripts": 8,
   "passed all checks": 8,
   "at the first try": 3,
-  "median seconds": 28.1,
-  "longest seconds": 41.3,
-  "average usd": 0.00363,
-  "usd": 0.029
+  "median seconds": 28.4,
+  "longest seconds": 57.0,
+  "average usd": 0.00411,
+  "usd": 0.0329
  },
  "rows": [
   {
    "source": "How we look after your bike chain",
-   "seconds": 33.1,
+   "seconds": 36.1,
    "scenes": [
     {
      "say": "A dirty chain wears out the rest of the bike.",
      "source": 1,
      "quote": "A dirty chain wears out the rest of the bike.",
-     "show": "dirty bicycle chain"
+     "show": "bicycle chain"
     },
     {
-     "say": "In our workshop, most worn cassettes come from a chain that was changed too late.",
+     "say": "In our workshop, most worn cassettes come from a chain changed too late.",
      "source": 1,
      "quote": "In our workshop most worn cassettes come from a chain that was changed too late.",
-     "show": "bicycle cassette"
+     "show": "workshop bench"
     },
     {
-     "say": "We suggest checking your chain every 500 miles with a gauge that costs about 8 pounds.",
+     "say": "We suggest checking the chain every 500 miles with a chain gauge.",
      "source": 1,
-     "quote": "We suggest checking the chain every 500 miles with a chain gauge, which costs about 8 pounds.",
+     "quote": "We suggest checking the chain every 500 miles with a chain gauge",
      "show": "chain gauge"
     },
     {
-     "say": "When the gauge shows 0.75 percent wear, change the chain.",
+     "say": "Change the chain when the gauge shows 0.75 percent wear.",
      "source": 1,
      "quote": "When the gauge shows 0.75 percent wear, change the chain.",
-     "show": "worn bike chain"
+     "show": "chain close-up"
     },
     {
      "say": "If you wait longer, you often need a new cassette too.",
      "source": 1,
      "quote": "If you wait longer, you often need a new cassette too.",
-     "show": "cassette sprocket"
+     "show": "bicycle gears"
     },
     {
-     "say": "Clean the chain with a rag and a little degreaser, let it dry, then add one drop of oil to each link.",
+     "say": "Clean the chain with a rag and a little degreaser, then let it dry.",
      "source": 1,
-     "quote": "Clean the chain with a rag and a little degreaser, let it dry, and then put one drop of oil on each link.",
-     "show": "oiled bike chain"
+     "quote": "Clean the chain with a rag and a little degreaser, let it dry",
+     "show": "degreaser rag"
     },
     {
-     "say": "Wipe off what is left on the outside, because extra oil collects dirt.",
+     "say": "Put one drop of oil on each link.",
      "source": 1,
-     "quote": "Wipe off what is left on the outside, because extra oil collects dirt.",
-     "show": "bike chain close up"
+     "quote": "put one drop of oil on each link",
+     "show": "oil bottle"
     }
    ],
-   "title": "How often to check and oil your bike chain",
-   "description": "In our workshop, most worn cassettes came from chains changed too late. We suggest checking the chain every 500 miles with a gauge, and changing it when the gauge shows 0.75 percent wear. Clean it, let it dry, then put one drop of oil on each link.",
+   "title": "How our workshop suggests checking your bike chain",
+   "description": "A dirty chain wears out the rest of the bike, says our workshop. We suggest checking the chain every 500 miles with a chain gauge, and changing it when the gauge shows 0.75 percent wear.",
    "hashtags": [
-    "bikemaintenance",
-    "bicyclechain",
-    "cycling",
-    "bikecare"
+    "bike",
+    "chain",
+    "cassette",
+    "workshop",
+    "lube"
    ],
    "problems": [],
    "tries": 2,
-   "usd": 0.004492
+   "usd": 0.005014
   },
   {
    "source": "Sourdough: why your loaf is flat",
-   "seconds": 32.4,
+   "seconds": 26.7,
    "scenes": [
     {
-     "say": "Is your sourdough loaf spreading out flat?",
+     "say": "Why does your sourdough loaf come out flat?",
      "source": 1,
      "quote": "The most common question at our baking class is why a sourdough loaf spreads out flat.",
-     "show": "sourdough loaf"
+     "show": "flat sourdough loaf"
     },
     {
-     "say": "Usually the starter is too weak. Feed it twice a day for three days before baking.",
+     "say": "Usually the starter is too weak.",
      "source": 1,
-     "quote": "Usually the starter is too weak. Feed it twice a day for three days before you bake, with equal weights of flour and water.",
-     "show": "starter jar"
+     "quote": "Usually the starter is too weak.",
+     "show": "sourdough starter"
+    },
+    {
+     "say": "Feed it twice a day for three days before baking, with equal weights of flour and water.",
+     "source": 1,
+     "quote": "Feed it twice a day for three days before you bake, with equal weights of flour and water.",
+     "show": "flour bag"
     },
     {
      "say": "A strong starter doubles in size within about six hours at room temperature.",
      "source": 1,
      "quote": "A strong starter doubles in size within about six hours at room temperature.",
-     "show": "rising starter"
+     "show": "bubbly starter jar"
     },
     {
-     "say": "Too much water is the second reason. Wetter dough gives bigger holes but is harder to shape.",
+     "say": "The second reason is too much water.",
      "source": 1,
-     "quote": "Wetter doughs give bigger holes but are harder to shape.",
+     "quote": "The second reason is too much water.",
      "show": "wet dough"
     },
     {
-     "say": "Go by the dough, not the clock. It should have grown by about half.",
+     "say": "Wetter dough gives bigger holes, but it is harder to shape.",
      "source": 1,
-     "quote": "Look at the dough and not at the clock: it should have grown by about half and wobble when you shake the bowl.",
-     "show": "mixing bowl"
+     "quote": "Wetter doughs give bigger holes but are harder to shape.",
+     "show": "bread crumb"
     },
     {
-     "say": "In a warm kitchen it can be ready after four hours. In a cold one it may need eight.",
+     "say": "Look at the dough, not the clock. It should have grown by about half.",
      "source": 1,
-     "quote": "In a warm kitchen dough can be ready after four hours, in a cold one it may need eight.",
-     "show": "wall clock"
-    },
-    {
-     "say": "Bake in a heavy pot with a lid for the first twenty-five minutes.",
-     "source": 1,
-     "quote": "Bake in a heavy pot with a lid for the first 25 minutes.",
-     "show": "heavy pot"
+     "quote": "Look at the dough and not at the clock: it should have grown by about half",
+     "show": "risen dough bowl"
     }
    ],
-   "title": "Why your sourdough loaf spreads out flat",
-   "description": "The source names three reasons a sourdough loaf can spread out flat: a weak starter, too much water and the wrong timing. It also advises checking the dough rather than the clock.",
+   "title": "Why your sourdough loaf comes out flat",
+   "description": "According to our baking class, a sourdough loaf that spreads out flat can have three causes: a weak starter, too much water, or the wrong timing. Here is what to check for.",
    "hashtags": [
     "sourdough",
-    "bread",
     "baking",
-    "starter"
+    "bread",
+    "homebaking"
    ],
    "problems": [],
    "tries": 2,
-   "usd": 0.00439
+   "usd": 0.003605
   },
   {
    "source": "Boiler pressure: what you can do yourself",
-   "seconds": 16.9,
+   "seconds": 57.0,
    "scenes": [
     {
-     "say": "Radiators staying cold? Check the boiler's pressure gauge first.",
+     "say": "Radiators cold? Check the boiler's pressure.",
      "source": 1,
      "quote": "If your radiators stay cold, look at the pressure gauge on the boiler first.",
-     "show": "pressure gauge"
+     "show": "boiler pressure gauge"
     },
     {
-     "say": "Most home boilers should read between 1 and 1.5 bar when the heating is off.",
+     "say": "Most home boilers should read one to one and a half bar when the heating is off.",
      "source": 1,
      "quote": "On most home boilers it should be between 1 and 1.5 bar when the heating is off.",
-     "show": "boiler dial"
+     "show": "home boiler"
     },
     {
-     "say": "Below 1 bar, the system has probably lost some water.",
+     "say": "If it's below one bar, it has probably lost some water.",
      "source": 1,
      "quote": "If it is below 1, the system has probably lost some water.",
      "show": "radiator"
     },
     {
-     "say": "You can top it up yourself with the filling loop, usually a silver hose under the boiler.",
+     "say": "You can top it up yourself with the filling loop, usually a silver hose.",
      "source": 1,
      "quote": "You can top it up yourself with the filling loop, which is usually a silver hose under the boiler.",
      "show": "silver hose"
     },
     {
-     "say": "Open the valve slowly until the gauge reads 1.5, then close it.",
+     "say": "Open the valve slowly until the gauge reads one and a half, then close it.",
      "source": 1,
      "quote": "Open the valve slowly until the gauge shows 1.5 and close it again.",
-     "show": "boiler valve"
+     "show": "filling valve"
     },
     {
-     "say": "If it drops again within a few days, there may be a leak. Call a heating engineer.",
+     "say": "If it drops again within a few days, there may be a leak. Then call a heating engineer.",
      "source": 1,
      "quote": "If the pressure drops again within a few days, there may be a leak, and you should call a heating engineer.",
      "show": "leaking pipe"
     },
     {
-     "say": "Never open the boiler casing yourself. Only a Gas Safe registered engineer may work on gas parts.",
+     "say": "Never open the boiler casing yourself. In the UK, only a Gas Safe registered engineer may work on gas parts.",
      "source": 1,
      "quote": "Never open the boiler casing yourself. In the UK only a Gas Safe registered engineer may work on the gas parts.",
      "show": "boiler casing"
     }
    ],
-   "title": "Radiators cold? Check your boiler pressure first",
-   "description": "If your radiators stay cold, check the boiler's pressure gauge. Most home boilers should read between 1 and 1.5 bar when the heating is off.",
+   "title": "Low boiler pressure: what you can check yourself",
+   "description": "If your radiators stay cold, check the boiler's pressure gauge first. On most home boilers it should read between 1 and 1.5 bar when the heating is off. If it drops again within a few days, there may be a leak, and a heating engineer should be called.",
    "hashtags": [
     "boiler",
     "heating",
     "radiators",
-    "DIY"
+    "pressure"
    ],
    "problems": [],
-   "tries": 1,
-   "usd": 0.002306
+   "tries": 3,
+   "usd": 0.008117
   },
   {
    "source": "Getting your dog used to the groomer",
-   "seconds": 17.6,
+   "seconds": 13.0,
    "scenes": [
     {
-     "say": "Many dogs are nervous the first time they go to the groomer.",
+     "say": "Many dogs feel nervous at their first groom.",
      "source": 1,
      "quote": "Many dogs are nervous the first time they come to us.",
      "show": "nervous dog"
@@ -201,14 +202,14 @@
     {
      "say": "Start when your puppy is about 12 weeks old and has had its vaccinations.",
      "source": 1,
-     "quote": "Start when the puppy is about 12 weeks old and has had its vaccinations.",
+     "quote": "Start when the puppy is about 12 weeks old and has had its vaccinations",
      "show": "puppy"
     },
     {
-     "say": "Touch its paws, ears and tail for a minute every day, and give a treat.",
+     "say": "Every day, touch its paws, ears and tail for a minute, and give a treat.",
      "source": 1,
-     "quote": "Touch its paws, ears and tail for a minute every day and give a treat.",
-     "show": "dog paws"
+     "quote": "Touch its paws, ears and tail for a minute every day and give a treat",
+     "show": "dog treat"
     },
     {
      "say": "Let it hear a hair dryer from another room before it ever sees one.",
@@ -217,87 +218,92 @@
      "show": "hair dryer"
     },
     {
-     "say": "Short visits work best. A first puppy appointment takes 20 minutes.",
+     "say": "Brush long coats two or three times a week, because knots pull on the skin and hurt.",
      "source": 1,
-     "quote": "Short visits work best: our first appointment for puppies takes 20 minutes",
-     "show": "grooming table"
+     "quote": "Brush long coats two or three times a week, because knots pull on the skin and hurt.",
+     "show": "dog brush"
     },
     {
-     "say": "Some dogs stay nervous. In that case, the groom can be split into two visits.",
+     "say": "Short visits work best. Our first puppy appointment takes 20 minutes and costs 15 pounds.",
      "source": 1,
-     "quote": "Some dogs stay nervous. In that case we split the groom into two visits.",
-     "show": "calm dog"
+     "quote": "Short visits work best: our first appointment for puppies takes 20 minutes and costs 15 pounds",
+     "show": "dog grooming"
+    },
+    {
+     "say": "Don't feed your dog a big meal in the two hours before the visit.",
+     "source": 1,
+     "quote": "Please don't feed your dog a big meal in the two hours before the visit.",
+     "show": "dog bowl"
     }
    ],
-   "title": "How to help your dog get used to the groomer",
-   "description": "Many dogs feel nervous at their first groom. Starting early at home and keeping visits short can make it easier, and some dogs need the groom split into two visits.",
+   "title": "Helping your dog get used to the groomer",
+   "description": "Many dogs are nervous the first time they visit a groomer. Getting them used to touch, sounds and brushing at home can make the first visit easier.",
    "hashtags": [
     "dogs",
-    "dogcare",
-    "grooming",
     "puppy",
-    "pets"
+    "grooming",
+    "petcare"
    ],
    "problems": [],
    "tries": 1,
-   "usd": 0.002326
+   "usd": 0.001878
   },
   {
    "source": "Moving day: the three things people forget",
-   "seconds": 32.4,
+   "seconds": 34.0,
    "scenes": [
     {
-     "say": "Three things people forget on moving day.",
+     "say": "The same three things keep getting forgotten when you move.",
      "source": 1,
      "quote": "the same three things get forgotten",
-     "show": "empty hallway"
+     "show": "moving van"
     },
     {
-     "say": "First, parking. If there is no driveway, ask the council for a permit at least two weeks before.",
+     "say": "First, parking. If there's no driveway, ask the council for a permit at least two weeks before.",
      "source": 1,
      "quote": "If there is no driveway, ask the council for a parking permit at least two weeks before.",
-     "show": "parking sign"
+     "show": "street parking"
     },
     {
-     "say": "Without it, our van may have to stop up to 100 metres away, which can add about an hour.",
+     "say": "Without one, our van may have to stop up to 100 metres away. That can add about an hour.",
      "source": 1,
      "quote": "Without it our van may have to stop up to 100 metres away, and that can add about an hour.",
-     "show": "moving van"
+     "show": "parked van"
     },
     {
      "say": "Second, the fridge. Empty it and switch it off 24 hours before we come, so it can defrost.",
      "source": 1,
      "quote": "Empty it and switch it off 24 hours before we come, so it can defrost.",
-     "show": "fridge door"
+     "show": "fridge"
     },
     {
-     "say": "Let it stand for a few hours in the new home before you switch it on.",
+     "say": "Third, a first-night box with a kettle, chargers, medicine, toilet paper and bedding.",
      "source": 1,
-     "quote": "Let it stand for a few hours in the new home before you switch it on.",
-     "show": "kitchen"
+     "quote": "Third, a first-night box: kettle, chargers, medicine, toilet paper and bedding.",
+     "show": "cardboard box"
     },
     {
-     "say": "Third, pack a first-night box with a kettle, chargers, medicine and bedding. Keep it with you, not in the van.",
+     "say": "Keep that box with you, not in the van.",
      "source": 1,
-     "quote": "Third, a first-night box: kettle, chargers, medicine, toilet paper and bedding. Keep it with you and not in the van.",
+     "quote": "Keep it with you and not in the van.",
      "show": "kettle"
     }
    ],
-   "title": "Three things people forget on moving day",
-   "description": "We have moved families around Leeds since 2011, and the same three things keep getting forgotten. If there is no driveway, get a parking permit from the council at least two weeks before. Empty and switch off the fridge 24 hours before the move, and pack a first-night box to keep with you.",
+   "title": "Three things people forget when moving house",
+   "description": "Our team has moved families around Leeds since 2011, and the same three things keep getting forgotten. The three are parking, the fridge and a first-night box.",
    "hashtags": [
-    "movingday",
+    "moving",
     "Leeds",
     "removals",
-    "packing"
+    "tips"
    ],
    "problems": [],
    "tries": 2,
-   "usd": 0.004438
+   "usd": 0.004649
   },
   {
    "source": "How often should you service your piano?",
-   "seconds": 23.8,
+   "seconds": 13.6,
    "scenes": [
     {
      "say": "Your piano needs tuning even if nobody plays it.",
@@ -306,58 +312,57 @@
      "show": "upright piano"
     },
     {
-     "say": "Its strings pull hard, and the wood moves with the room's humidity.",
+     "say": "Its strings pull hard, and the wood moves with the humidity.",
      "source": 1,
      "quote": "The strings pull with a lot of force, and the wood moves with the humidity in the room.",
      "show": "piano strings"
     },
     {
-     "say": "For a piano at home, we recommend two tunings a year.",
+     "say": "For a piano at home, we'd suggest two tunings a year.",
      "source": 1,
      "quote": "For a piano at home we recommend two tunings a year",
-     "show": "tuning hammer"
+     "show": "piano keys"
     },
     {
-     "say": "Ideally, the tuning falls a few weeks after the heating goes on in autumn, and after it goes off in spring.",
+     "say": "Ideally, have it tuned a few weeks after the heating goes on in autumn, and after it goes off in spring.",
      "source": 1,
      "quote": "ideally a few weeks after the heating goes on in autumn and after it goes off in spring",
-     "show": "radiator"
+     "show": "thermostat"
+    },
+    {
+     "say": "A new piano may need three or four tunings in its first year.",
+     "source": 1,
+     "quote": "A new piano may need three or four tunings in its first year, because new strings stretch.",
+     "show": "grand piano"
     },
     {
      "say": "Keep it away from radiators, fireplaces and outside walls.",
      "source": 1,
      "quote": "Keep it away from radiators, fireplaces and outside walls.",
-     "show": "living room"
+     "show": "fireplace"
     },
     {
-     "say": "The best humidity is between 45 and 60 percent. A simple meter shows where you are.",
+     "say": "The best humidity is between 45 and 60 percent. A simple meter shows you where you stand.",
      "source": 1,
      "quote": "The best humidity is between 45 and 60 percent, and a simple meter shows you where you are.",
-     "show": "hygrometer"
-    },
-    {
-     "say": "A new piano may need three or four tunings in its first year, because new strings stretch.",
-     "source": 1,
-     "quote": "A new piano may need three or four tunings in its first year, because new strings stretch.",
-     "show": "piano keys"
+     "show": "humidity meter"
     }
    ],
-   "title": "How often to tune a piano, and where to keep it",
-   "description": "A piano needs tuning even if nobody plays it. For a piano at home, we recommend two tunings a year, and a new piano may need three or four in its first year.",
+   "title": "How often should you tune a piano?",
+   "description": "We recommend two tunings a year for a piano at home, ideally a few weeks after the heating goes on in autumn and after it goes off in spring. Keep it away from radiators and outside walls, and aim for humidity between 45 and 60 percent.",
    "hashtags": [
     "piano",
-    "tuning",
-    "music",
-    "humidity",
-    "home"
+    "pianotuning",
+    "pianocare",
+    "music"
    ],
    "problems": [],
-   "tries": 2,
-   "usd": 0.0034
+   "tries": 1,
+   "usd": 0.001934
   },
   {
    "source": "Choosing glasses for screen work",
-   "seconds": 14.2,
+   "seconds": 23.8,
    "scenes": [
     {
      "say": "Tired eyes after screen work? New glasses aren't always the answer.",
@@ -366,112 +371,112 @@
      "show": "computer screen"
     },
     {
-     "say": "People blink less at a screen, and the eyes get dry.",
+     "say": "People blink less when they look at a screen, and their eyes get dry.",
      "source": 1,
      "quote": "People blink less when they look at a screen, and the eyes get dry.",
-     "show": "eye close-up"
+     "show": "eye close up"
     },
     {
-     "say": "Every 20 minutes, look at something about six metres away for 20 seconds.",
+     "say": "Try this first. Every twenty minutes, look at something about six metres away for twenty seconds.",
      "source": 1,
-     "quote": "every 20 minutes look at something about six metres away for 20 seconds.",
+     "quote": "Try this first: every 20 minutes look at something about six metres away for 20 seconds.",
      "show": "window view"
     },
     {
      "say": "Put the screen at arm's length, with the top edge at or just below eye level.",
      "source": 1,
      "quote": "Put the screen at arm's length, with the top edge at or just below eye level.",
-     "show": "computer monitor"
+     "show": "monitor stand"
     },
     {
-     "say": "If it does not get better after two weeks, book an eye test.",
+     "say": "If it doesn't get better after two weeks, book an eye test.",
      "source": 1,
      "quote": "If it does not get better after two weeks, book an eye test.",
-     "show": "eye chart"
+     "show": "eye test"
     },
     {
-     "say": "From about 45, many people find their reading glasses are too strong for the distance of a screen.",
+     "say": "From about forty-five, many find their reading glasses too strong for the distance to a screen.",
      "source": 1,
      "quote": "From about 45, many people find that their reading glasses are too strong for the distance of a screen.",
      "show": "reading glasses"
     },
     {
-     "say": "There is little evidence that blue light filters prevent tired eyes.",
+     "say": "Blue light filters have little evidence for preventing tired eyes.",
      "source": 1,
-     "quote": "There is little evidence that blue light filters prevent tired eyes.",
-     "show": "computer desk"
+     "quote": "There is little evidence that blue light filters prevent tired eyes",
+     "show": "glasses lenses"
     }
    ],
-   "title": "Tired eyes at the screen: what to try first",
-   "description": "If your eyes feel tired after a day at the screen, a short break every 20 minutes and the right screen height can help. New glasses are not always the answer, and there is little evidence that blue light filters prevent tired eyes. If it does not get better after two weeks, book an eye test.",
+   "title": "Tired eyes at a screen? Glasses aren't always the fix",
+   "description": "Screen work can leave eyes tired and dry, and new glasses are not always the answer. Simple first steps are a twenty-second look at something six metres away every twenty minutes, setting the screen at arm's length, and booking an eye test if things do not improve after two weeks.",
    "hashtags": [
-    "eyecare",
-    "screenwork",
-    "eyehealth",
-    "tiredeyes"
+    "eyes",
+    "screens",
+    "glasses",
+    "eyetest"
    ],
    "problems": [],
    "tries": 1,
-   "usd": 0.001938
+   "usd": 0.003362
   },
   {
    "source": "What a chimney sweep checks",
-   "seconds": 41.3,
+   "seconds": 30.1,
    "scenes": [
     {
-     "say": "Burning wood leaves tar, and tar can catch fire.",
+     "say": "Burning wood leaves soot and tar, and tar can catch fire.",
      "source": 1,
      "quote": "Burning wood leaves soot and tar, and tar can catch fire.",
-     "show": "wood burning stove"
+     "show": "chimney sweep"
     },
     {
-     "say": "The advice is to sweep the chimney at least once a year if you burn wood.",
+     "say": "Sweep the chimney at least once a year if you burn wood, ideally before the first autumn fire.",
      "source": 1,
      "quote": "We recommend sweeping the chimney at least once a year if you burn wood, best before the first fire in autumn.",
-     "show": "chimney brush"
-    },
-    {
-     "say": "Let the fire go out at least twelve hours before the sweep comes.",
-     "source": 1,
-     "quote": "Let the fire go out at least 12 hours before we come.",
-     "show": "fire embers"
+     "show": "wood stove"
     },
     {
      "say": "A visit takes between 45 minutes and an hour.",
      "source": 1,
      "quote": "A visit takes between 45 minutes and an hour.",
-     "show": "wall clock"
+     "show": "chimney brush"
     },
     {
-     "say": "The sweep lays down sheets, brushes the flue, then runs a smoke test.",
+     "say": "We lay down sheets, brush the flue and run a smoke test.",
      "source": 1,
      "quote": "We put down sheets, brush the flue, and then do a smoke test to see that the smoke goes up and not into the room.",
-     "show": "dust sheets"
+     "show": "chimney flue"
     },
     {
-     "say": "Burn only dry wood, with less than 20 per cent moisture.",
+     "say": "You get a certificate, and some home insurers ask for it after a fire.",
      "source": 1,
-     "quote": "Burn only dry wood, with less than 20 percent moisture.",
+     "quote": "You get a certificate, and some home insurers ask for it after a fire.",
+     "show": "paper certificate"
+    },
+    {
+     "say": "Burn only dry wood, with less than 20 percent moisture. Wet wood gives less heat and more tar.",
+     "source": 1,
+     "quote": "Burn only dry wood, with less than 20 percent moisture. Wet wood gives less heat and more tar.",
      "show": "firewood logs"
     },
     {
-     "say": "Wet wood gives less heat and more tar.",
+     "say": "A carbon monoxide alarm should be in every room with a stove.",
      "source": 1,
-     "quote": "Wet wood gives less heat and more tar.",
-     "show": "wet logs"
+     "quote": "A carbon monoxide alarm should be in every room with a stove.",
+     "show": "carbon monoxide alarm"
     }
    ],
-   "title": "How often to sweep a chimney if you burn wood",
-   "description": "The advice is to sweep the chimney at least once a year if you burn wood, best before the first autumn fire. Burn only dry wood with less than 20 percent moisture, and let the fire go out at least 12 hours before the sweep visits.",
+   "title": "Why chimney sweeping matters if you burn wood",
+   "description": "Burning wood leaves soot and tar, and tar can catch fire. We recommend sweeping the chimney at least once a year if you burn wood, best before the first fire in autumn.",
    "hashtags": [
     "chimney",
     "woodburning",
-    "sweep",
-    "autumn"
+    "firesafety",
+    "carbonmonoxide"
    ],
    "problems": [],
-   "tries": 3,
-   "usd": 0.005722
+   "tries": 2,
+   "usd": 0.004301
   }
  ]
 }

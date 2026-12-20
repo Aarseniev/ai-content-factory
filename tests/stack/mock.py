@@ -190,12 +190,10 @@ class Api(BaseHTTPRequestHandler):
         return True
 
     def youtube(self, path, query, raw, kind, body, login):
-        if login != "Bearer t":
-            return False
-        if path == "/upload/youtube/v3/videos" and self.command == "POST":
+        if path == "/upload/youtube/v3/videos" and self.command == "POST" and login == "Bearer t":
             state["youtube"].append({**body, "bytes": 0, "notify": query.get("notifySubscribers")})
             self.answer({}, Location=f"https://www.googleapis.com/upload/session/{len(state['youtube'])}")
-        elif path.startswith("/upload/session/") and self.command == "PUT":
+        elif path.startswith("/upload/session/") and self.command == "PUT":   # the address itself is the key, as at Google
             if "youtube" in state["down"]:          # the line breaks in the middle of the upload
                 self.close_connection = True
                 self.connection.close()

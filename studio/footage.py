@@ -140,7 +140,7 @@ def fetch(choice: dict[str, Any], folder: pathlib.Path, name: str) -> pathlib.Pa
 
 
 def find(scenes: list[dict[str, Any]], folder: pathlib.Path) -> tuple[list[dict[str, Any] | None], float]:
-    """One picture for each scene. If nothing fits, the picture of the neighbour stays a little longer. None: the scene shows the colour of the company."""
+    """One picture for each scene. If nothing fits, the picture of the neighbour stays longer. None: there is no picture at all, the scenes show the colour of the company."""
     choices = [search(s["show"], s["say"]) for s in scenes]
     if not any(choices):
         return [None] * len(scenes), 0.0
@@ -154,9 +154,7 @@ def find(scenes: list[dict[str, Any]], folder: pathlib.Path) -> tuple[list[dict[
                 found = {**row[pick - 1], "path": str(fetch(row[pick - 1], folder, f"scene{i}"))}
                 used.add(name)
         out.append(found)
-    own_ones = list(out)
-    for i, found in enumerate(own_ones):
-        if not found:
-            near = own_ones[i - 1] if i else next(iter(own_ones[1:2]), None)
-            out[i] = {**near, "again": True} if near else None
+    for i, found in enumerate(out):
+        if not found and (near := (out[i - 1] if i else None) or next((x for x in out[i + 1:] if x), None)):
+            out[i] = {**near, "again": True}
     return out, usd

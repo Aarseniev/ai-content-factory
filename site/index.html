@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI content factory: your articles become short videos, and you approve each one</title>
+<meta name="description" content="n8n and Claude turn your own articles into short vertical videos. Every sentence is checked against the article. You tap Approve in Telegram, and the video goes out on schedule.">
+<meta property="og:title" content="Your article becomes a short video">
+<meta property="og:image" content="https://aarseniev.github.io/ai-content-factory/assets/cover.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='7' y='2' width='18' height='28' rx='4' fill='%231f4d3a'/><path d='M13.500 11v10l8-5z' fill='%23ffd166'/></svg>">
+<link rel="stylesheet" href="font.css">
+<link rel="stylesheet" href="menu.css">
+<link rel="stylesheet" href="style.css">
+<script src="menu.js" defer></script>
+</head>
+<body>
+<header class="hero">
+  <nav class="menu" data-ts-menu><a href="#" rel="home">AI content factory</a><a href="#try">Try it</a><a href="#results">Results</a><a href="#cost">Costs</a><a href="https://github.com/Aarseniev/ai-content-factory">Code</a><a href="#hire" data-ts-keep>What you get</a></nav>
+  <div class="paper" aria-hidden="true"><p class="name">Why your tomatoes split, and what to do about it</p><div id="hero-text"></div></div>
+  <div class="film"><video id="hero-film" src="recorded/split-tomatoes.mp4" poster="recorded/split-tomatoes.jpg" width="720" height="1280" muted playsinline loop preload="metadata" aria-label="A short video about split tomatoes, made from the article next to it"></video><button type="button" id="hero-play" class="quiet">Pause</button></div>
+  <h1 class="ts-title">Your article</h1>
+  <div class="second"><p class="ts-title big">becomes a short video</p><p>Claude writes the script from your own text and checks every sentence against it. You approve the video in Telegram. Then it goes out on schedule.</p><a class="btn" href="#try">Pick an article</a></div>
+</header>
+<main>
+<section class="problem"><div class="wrap">
+  <h2 class="ts-title">You know the answers. Nobody has time to film them.</h2>
+  <div><p>Your customers watch short videos. Your knowledge sits in blog posts, and one video means a script, a voice, subtitles, editing and an upload to every channel.</p>
+  <p>AI tools make videos quickly, but they also make up facts. For a business that gives advice, one wrong number is worse than no video.</p></div>
+</div></section>
+
+<section class="try" id="try"><div class="wrap">
+  <header><h2 class="ts-title">Watch which sentence each scene comes from</h2><p>Pick an article and press play. The yellow mark in the article follows the voice. These videos were made by the live demo. The garden centre and its articles are made up.</p></header>
+  <div class="picks" id="picks" role="group" aria-label="Articles"></div>
+  <div class="desk">
+    <article id="text" tabindex="0" aria-label="The article"><p>The examples need JavaScript. The videos are also in the <a href="https://github.com/Aarseniev/ai-content-factory">repository</a>.</p></article>
+    <div class="phone"><video id="film" width="720" height="1280" controls playsinline preload="metadata"></video><p id="now" aria-live="off"></p></div>
+    <div class="chat">
+      <p class="who">The message in Telegram</p>
+      <div class="bubble"><b id="title"></b><p id="about"></p><p id="tags"></p><p class="small" id="made"></p></div>
+      <div class="keys"><button type="button" id="yes">Approve</button><button type="button" id="again">Another version</button><button type="button" id="no">Stop</button></div>
+      <p id="reply" role="status"></p>
+    </div>
+  </div>
+  <div class="plan"><h3>The content plan</h3><p class="small">In a real setup this is your Google Sheet. Here the plan is simulated and nothing is published.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="The content plan"><table><thead><tr><th>Topic</th><th>Status</th><th>Goes out</th><th>Channels</th></tr></thead><tbody id="plan"></tbody></table></div></div>
+  <form id="own" class="own">
+    <div><h3>Make a new one now</h3><p>The live demo writes a fresh script, speaks it and cuts the video. This takes about two minutes on its small server. You can make three videos an hour. Finished videos are deleted after a day.</p></div>
+    <div><button class="btn" type="button" id="fresh">New video from this article</button>
+    <label for="paste">Or paste your own text in English, 80 words or more. Please leave out private data.</label>
+    <textarea id="paste" rows="5" maxlength="6000"></textarea>
+    <button class="btn plain" type="submit">Make a video from my text</button></div>
+    <ol id="steps" hidden><li data-s="script">Script and fact check</li><li data-s="pictures">Pictures</li><li data-s="voice">Voice</li><li data-s="video">Subtitles and cut</li></ol>
+    <p id="live" role="status"></p>
+  </form>
+</div></section>
+
+<section class="how" id="how"><div class="wrap">
+  <h2 class="ts-title">From a link to a published video</h2>
+  <div class="lanes">
+    <p class="lane you">You</p><p class="lane flow">n8n</p><p class="lane studio">Video studio</p>
+    <div class="you a"><b>Send a link</b>in Telegram, or write a row in the Google Sheet</div>
+    <div class="flow a"><b>Or it asks you</b>New articles in your blog feed are offered as topics</div>
+    <div class="studio b"><b>Script</b>Claude uses only the linked pages and gives a quote for each sentence</div>
+    <div class="studio c"><b>Fact check</b>Code compares quotes and numbers. Claude reads every sentence again</div>
+    <div class="studio d"><b>Video</b>Voice, pictures, subtitles word by word, cut with FFmpeg</div>
+    <div class="you e"><b>Approve</b>one tap, or answer with what to change</div>
+    <div class="flow f"><b>Publish</b>at the next free time in your plan, to each channel once</div>
+    <div class="flow g"><b>Keep the books</b>Status and links go back to your sheet</div>
+  </div>
+  <p class="under">Pictures come from your own photo folder first. Gaps are filled with free stock from Pexels or Openverse. Your text is the only source of facts.</p>
+</div></section>
+
+<section class="results" id="results"><div class="wrap">
+  <div class="big"><h2 class="ts-title"><span>48 of 48</span> planted mistakes found</h2><p>I wrote 48 wrong sentences about eight articles from different trades and hid them among 48 true ones. The check marked all the wrong ones. It also marked two true sentences, so it is strict. These are my own made-up tests, and your texts will be different.</p></div>
+  <div class="caught" id="caught"></div>
+  <p class="under"><span id="writes"></span> <a href="https://github.com/Aarseniev/ai-content-factory#results">How this was measured</a></p>
+</div></section>
+
+<section class="wrongs"><div class="wrap">
+  <h2 class="ts-title">What happens when something breaks</h2>
+  <dl>
+    <div><dt>Claude or Telegram is down</dt><dd>The topic waits and is tried again later. A finished script or video is not made and paid for twice.</dd></div>
+    <div><dt>You tap Approve twice</dt><dd>The video goes out once. Buttons of an older version do nothing.</dd></div>
+    <div><dt>The line breaks during an upload</dt><dd>The system does not guess. It asks you to look at the channel first, so nothing is posted twice.</dd></div>
+    <div><dt>The article has too few facts</dt><dd>There is no video. You get a message that says what is missing.</dd></div>
+  </dl>
+  <p class="under">These cases run as automatic tests on GitHub, with the real n8n and the real video studio. Claude, Telegram and the channels are stand-ins there.</p>
+</div></section>
+
+<section class="channels"><div class="wrap">
+  <h2 class="ts-title">Where the videos can go</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="Channels"><table><thead><tr><th>Channel</th><th>How it is connected</th><th>Good to know</th></tr></thead><tbody>
+    <tr><th scope="row">YouTube Shorts</th><td>Official YouTube API</td><td>Videos from a new API project stay private until Google has checked the project</td></tr>
+    <tr><th scope="row">Instagram Reels</th><td>Official Instagram API</td><td>Needs a professional account. The video is marked as made with AI</td></tr>
+    <tr><th scope="row">TikTok</th><td>Through Buffer</td><td>Buffer has a free plan. The video is marked as made with AI</td></tr>
+    <tr><th scope="row">Anything else</th><td>The finished MP4</td><td>1080 by 1920 pixels, with title, text and hashtags to copy</td></tr>
+  </tbody></table></div>
+  <p class="under">I have tested all three channels against stand-ins, not yet with live accounts. In your project we connect your accounts and publish a private test first.</p>
+</div></section>
+
+<section class="cost" id="cost"><div class="wrap">
+  <div><h2 class="ts-title">Monthly running costs</h2><p>You pay these services directly, in your own accounts. Prices were checked in December 2026 and can change.</p></div>
+  <table><tbody><tr><td>Claude, for 30 videos with a few new versions</td><td>under $1</td></tr><tr><td>Server with 4 GB of memory</td><td>about $8 to $25</td></tr><tr><td>Voice, subtitles, video and n8n on your server</td><td>$0</td></tr><tr><td>Telegram, Google Sheets, Pexels, YouTube and Instagram API</td><td>$0</td></tr></tbody></table>
+  <p class="stack"><b>Built with</b> n8n, Python, the Claude API, Kokoro for the voice, FFmpeg, Postgres, Docker Compose and Caddy for HTTPS.</p>
+</div></section>
+
+<section class="hire" id="hire"><div class="wrap">
+  <h2 class="ts-title">What you get if you hire me</h2>
+  <ol>
+    <li><b>A sample video first</b>You send one article. You see the result before you decide on the rest.</li>
+    <li><b>A short plan and a fixed price</b>You know what will be built, and when, before work starts.</li>
+    <li><b>Your look and your voice</b>Company colours, closing line, language, photos, posting days.</li>
+    <li><b>Everything in your accounts</b>Server, n8n, Claude and the channels belong to you. You get all the code.</li>
+    <li><b>A setup guide and a short video</b>Your team can work with it without me.</li>
+    <li><b>14 days of free fixes</b>If something does not work as agreed after delivery, I fix it.</li>
+  </ol>
+  <p class="send">Send me a message on Upwork. Add a link to one article you would like to see as a video.</p>
+</div></section>
+</main>
+<footer><div class="wrap">Thistlecombe Garden Centre, its articles and its staff are fictional. The voice is computer-made. Photos: <a href="https://github.com/Aarseniev/ai-content-factory/blob/main/demo/photos/CREDITS.md">credits</a>. <a href="blog/">The demo blog</a>. <a href="https://github.com/Aarseniev/ai-content-factory">Source code and setup guide on GitHub</a>.</div></footer>
+<script type="module" src="page.js"></script>
+</body>
+</html>

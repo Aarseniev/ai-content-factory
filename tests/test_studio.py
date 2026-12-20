@@ -122,7 +122,7 @@ def test_every_picture_is_chosen_once_and_gaps_are_filled(tmp_path, monkeypatch)
     monkeypatch.setattr(footage, "openverse", lambda q: [])
     monkeypatch.setattr(footage, "ask", lambda *a, **k: ({"picks": [{"scene": 2, "shows": "", "pick": 1}, {"scene": 3, "shows": "", "pick": 1}, {"scene": 4, "shows": "", "pick": 9}, {"scene": 6, "shows": "", "pick": 1}]}, 0.001))
     found, usd = footage.find([{"say": "x", "show": s} for s in ("sky", "straw", "straw", "sky", "sky", "pot")], tmp_path)
-    assert [f and (f["credit"], f.get("again", False)) for f in found] == [("straw.jpg", True), ("straw.jpg", False), ("straw.jpg", True), None, None, ("pot.jpg", False)] and usd == 0.001
+    assert [f and (f["credit"], f.get("again", False)) for f in found] == [("straw.jpg", True), ("straw.jpg", False), ("straw.jpg", True), ("straw.jpg", True), ("straw.jpg", True), ("pot.jpg", False)] and usd == 0.001
 
 
 def test_captions_show_four_words_at_most():
