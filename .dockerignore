@@ -2,3 +2,7 @@
 !studio
 !requirements.txt
 **/__pycache__
+!motion
+motion/node_modules
+motion/build
+motion/tools

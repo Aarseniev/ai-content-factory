@@ -6,6 +6,8 @@
   "voice": "bf_emma",
   "colour": "#1F4D3A",
   "accent_colour": "#FFD166",
+  "video_style": "captions",
+  "background_music": "on",
   "blog_feed": "https://aarseniev.github.io/ai-content-factory/blog/feed.xml",
   "team_chat_id": "PASTE_TELEGRAM_CHAT_ID",
   "timezone": "Europe/London",

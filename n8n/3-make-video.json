@@ -79,6 +79,18 @@
               "type": "string"
             },
             {
+              "id": "0bf75236-ccaa-5796-ae5f-908d72fa3719",
+              "name": "video_style",
+              "value": "captions",
+              "type": "string"
+            },
+            {
+              "id": "72b07471-ec20-5aa6-8446-d373b53cf6b3",
+              "name": "background_music",
+              "value": "on",
+              "type": "string"
+            },
+            {
               "id": "8c70d017-f175-573f-b0f1-4a3b5bd8e572",
               "name": "team_chat_id",
               "value": "PASTE_TELEGRAM_CHAT_ID",
@@ -211,9 +223,9 @@
         "genericAuthType": "httpBearerAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { number: $json.id + '-' + $json.version, script: $json.script, brand: { company: $('Settings').first().json.company, about: $('Settings').first().json.about_company, closing: $('Settings').first().json.last_line, language: $('Settings').first().json.language, voice: $('Settings').first().json.voice, colour: $('Settings').first().json.colour, accent: $('Settings').first().json.accent_colour } } }}",
+        "jsonBody": "={{ { number: $json.id + '-' + $json.version, script: $json.script, brand: { company: $('Settings').first().json.company, about: $('Settings').first().json.about_company, closing: $('Settings').first().json.last_line, language: $('Settings').first().json.language, voice: $('Settings').first().json.voice, colour: $('Settings').first().json.colour, accent: $('Settings').first().json.accent_colour, style: $('Settings').first().json.video_style, music: $('Settings').first().json.background_music } } }}",
         "options": {
-          "timeout": 1500000
+          "timeout": 3600000
         }
       },
       "onError": "continueErrorOutput",

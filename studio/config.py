@@ -35,6 +35,12 @@ HEIGHT = WIDTH * 16 // 9
 FFMPEG = env("FFMPEG", "ffmpeg")
 PRESET = env("X264_PRESET", "veryfast")
 KEEP_DAYS = int(env("KEEP_DAYS", "60"))
+MAKER = env("VIDEO_MAKER", "remotion")  # remotion: moving text, effects and music. ffmpeg: the older, plainer and faster way
+MOTION = pathlib.Path(env("MOTION_DIR", str(ROOT.parent / "motion")))
+NODE = env("NODE", "node")
+NPX = env("NPX", "npx.cmd" if os.name == "nt" else "npx")
+MOTION_CONCURRENCY = env("MOTION_CONCURRENCY", "1")  # browser tabs that draw frames at the same time. Each needs about 300 MB of memory
+REMOTION_LICENSE = env("REMOTION_LICENSE_KEY")  # only for companies with more than 3 people, see README
 
 # Public demo
 DEMO = env("DEMO") == "1"

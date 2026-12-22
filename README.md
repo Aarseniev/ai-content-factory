@@ -13,7 +13,7 @@ This is a demo for a fictional company, Thistlecombe Garden Centre. The company 
 - **Collects topics** from a Telegram message with a link, a row in Google Sheets, or your blog feed. Blog articles are only offered: nothing is made until you say yes.
 - **Writes a script** of 20 to 40 seconds with title, description and hashtags. The linked pages are the only source of facts.
 - **Checks each sentence** in three ways (see below) and rewrites what fails. What still fails is shown to you with the reason.
-- **Makes the video:** computer voice, pictures, subtitles that follow each word, your colours and your closing line. 1080 by 1920 pixels.
+- **Makes the video** with moving text, sound effects and quiet music under the voice. Three looks to choose from (below). Computer voice, your pictures, your colours and your closing line. 1080 by 1920 pixels.
 - **Uses your own photos first.** The file name says what is in the picture. Gaps are filled with free stock from Pexels or Openverse (only CC0 and public domain).
 - **Asks you in Telegram.** Approve, stop, or answer the message with what should be different. You also get the sentence of the article behind each scene.
 - **Publishes on schedule** to YouTube Shorts, Instagram Reels and TikTok (through Buffer), each channel once.
@@ -30,7 +30,7 @@ flowchart LR
   N --> W["Studio: script<br/>Claude"]
   W --> C["Fact check<br/>quotes, numbers, second reading"]
   C -->|fails| W
-  C --> V["Studio: video<br/>voice, pictures, subtitles, FFmpeg"]
+  C --> V["Studio: video<br/>voice, pictures, Remotion"]
   V --> A{You approve<br/>in Telegram}
   A -->|another version| P
   A -->|approved| S[n8n: publish at the next free time]
@@ -48,7 +48,17 @@ flowchart LR
 | `5-google-sheet` | Reads new rows and keeps the status up to date |
 | `6-errors` | Sends an alert when a workflow fails |
 
-The workflows have no Code nodes. Writing, checking and cutting are a small Python service in [`studio/`](studio).
+The workflows have no Code nodes. Writing, checking and the voice are a small Python service in [`studio/`](studio). The video design is a [Remotion](https://www.remotion.dev) project in [`motion/`](motion).
+
+**Three looks.** Set `video_style` in `config/settings.json`. All three were made from the same article:
+
+| `video_style` | What you see | Example |
+|---|---|---|
+| `kinetic` | Big words fly in one by one while they are spoken. Key words are larger and in your accent colour | [MP4](site/recorded/styles/kinetic.mp4) |
+| `captions` (default) | The photo fills the screen. Subtitles light up the word being spoken, with small emoji | [MP4](site/recorded/styles/captions.mp4) |
+| `broll` | The photo slowly moves on a blurred copy of itself, scenes blend into each other, subtitles below | [MP4](site/recorded/styles/broll.mp4) |
+
+Key words are chosen by a simple rule: numbers first, then words of the title, then long words. Short sound effects mark the cuts and the key words. The music gets quieter while the voice speaks. `background_music: "off"` leaves it out. The older, plainer and faster FFmpeg cut is still there: `VIDEO_MAKER=ffmpeg` in `.env`.
 
 **The fact check.** For each sentence Claude must copy the words of the article it is based on. Then:
 
@@ -121,21 +131,24 @@ You pay these services directly, in your own accounts. Prices checked in Decembe
 |---|---|
 | Claude, 30 videos with a few new versions | under $1 |
 | Server with 4 GB of memory | about $8 to $25 |
-| Voice (Kokoro), subtitles, FFmpeg, n8n on your own server | $0 |
+| Voice (Kokoro), video (Remotion, FFmpeg), n8n on your own server | $0 |
 | Telegram, Google Sheets, Pexels, YouTube and Instagram API | $0 |
 | Buffer, if you use TikTok | $0 on the free plan |
 
 `DAILY_BUDGET_USD` stops the writing for the day when the limit is reached.
+
+**Remotion licence.** Remotion is free for individuals and for companies with up to 3 people. A larger company needs a [Remotion company licence](https://www.remotion.dev/license) and puts its key in `REMOTION_LICENSE_KEY`. Check the current terms on their site before you start.
 
 ## Tests
 
 ```bash
 pip install -r requirements.txt -r tests/requirements.txt
 pytest -q                 # studio, demo and fact check rules
+python tests/motion/edges.py  # renders the three looks with very long words and checks that no text is cut
 bash tests/stack/run.sh   # the whole system in Docker, about 10 minutes
 ```
 
-The second test starts the real n8n, database, voice and FFmpeg. Claude, Telegram, Google Sheets and the channels are stand-ins. It covers a topic from the first message to the post, double taps, strangers, dead links, too few facts, and Claude, Telegram or a channel being down. Both run on GitHub for every change.
+The last test starts the real n8n, database, voice and Remotion. Claude, Telegram, Google Sheets and the channels are stand-ins. It covers a topic from the first message to the post, double taps, strangers, dead links, too few facts, and Claude, Telegram or a channel being down. Both run on GitHub for every change.
 
 **Not tested with live accounts yet:** posting to YouTube, Instagram and Buffer, the Google Sheet and the Telegram bot. In a project this is done with your accounts, with a private test post first.
 
@@ -143,6 +156,9 @@ The second test starts the real n8n, database, voice and FFmpeg. Claude, Telegra
 
 - The voice is computer-made. Instagram and TikTok get the note that the video is made with AI. The YouTube node of n8n cannot set this yet, so switch it on in YouTube Studio if your video needs it.
 - Use only texts you have the right to use. The demo photos and their authors are in [CREDITS.md](demo/photos/CREDITS.md).
+- Music, sound effects and the font are free for commercial use. Sources and licences are in [motion/public/CREDITS.md](motion/public/CREDITS.md).
+- Speed, measured with the 33-second demo video: about one minute on my PC (8 threads, `MOTION_CONCURRENCY=4`), and 23 minutes on a tiny shared server with 2 slow cores and 1 GB of memory (`MOTION_CONCURRENCY=1`). On the recommended 4 GB server with 2 to 4 cores, set `MOTION_CONCURRENCY` to 2 or 3. Each one needs about 300 MB of memory. The old FFmpeg cut (`VIDEO_MAKER=ffmpeg`) takes under a minute even on the tiny server.
+- The public demo runs on that tiny server, so its live videos still use the FFmpeg cut. The three looks on the case page were made with Remotion on my PC.
 - The public demo has limits: three videos an hour for each visitor, a short queue and a daily budget. It publishes nothing and deletes videos after a day.
 
 ## If you want this for your company

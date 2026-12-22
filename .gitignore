@@ -11,3 +11,8 @@ __pycache__/
 .taste-skill/
 tests/stack/out/
 site/review.*
+
+# Remotion agent skills, installed locally with npx skills add
+.agents/
+.claude/
+skills-lock.json

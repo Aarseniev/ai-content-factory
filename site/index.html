@@ -15,7 +15,7 @@
 </head>
 <body>
 <header class="hero">
-  <nav class="menu" data-ts-menu><a href="#" rel="home">AI content factory</a><a href="#try">Try it</a><a href="#results">Results</a><a href="#cost">Costs</a><a href="https://github.com/Aarseniev/ai-content-factory">Code</a><a href="#hire" data-ts-keep>What you get</a></nav>
+  <nav class="menu" data-ts-menu><a href="#" rel="home">AI content factory</a><a href="#try">Try it</a><a href="#looks">Looks</a><a href="#results">Results</a><a href="#cost">Costs</a><a href="https://github.com/Aarseniev/ai-content-factory">Code</a><a href="#hire" data-ts-keep>What you get</a></nav>
   <div class="paper" aria-hidden="true"><p class="name">Why your tomatoes split, and what to do about it</p><div id="hero-text"></div></div>
   <div class="film"><video id="hero-film" src="recorded/split-tomatoes.mp4" poster="recorded/split-tomatoes.jpg" width="720" height="1280" muted playsinline loop preload="metadata" aria-label="A short video about split tomatoes, made from the article next to it"></video><button type="button" id="hero-play" class="quiet">Pause</button></div>
   <h1 class="ts-title">Your article</h1>
@@ -54,6 +54,16 @@
   </form>
 </div></section>
 
+<section class="looks" id="looks"><div class="wrap">
+  <header><h2 class="ts-title">One article, three looks</h2><p>The same script and voice, cut in three styles. You pick one in the settings. Each has moving text, short sound effects and quiet music that steps back while the voice speaks.</p></header>
+  <div class="three">
+    <figure><video src="recorded/styles/kinetic.mp4" poster="recorded/styles/kinetic.jpg" width="720" height="1280" controls playsinline preload="none"></video><figcaption><b>Kinetic</b>Big words fly in as they are spoken. Key words are larger and in your colour.</figcaption></figure>
+    <figure><video src="recorded/styles/captions.mp4" poster="recorded/styles/captions.jpg" width="720" height="1280" controls playsinline preload="none"></video><figcaption><b>Captions</b>Full-screen photos. The spoken word lights up, with small emoji.</figcaption></figure>
+    <figure><video src="recorded/styles/broll.mp4" poster="recorded/styles/broll.jpg" width="720" height="1280" controls playsinline preload="none"></video><figcaption><b>B-roll</b>Photos drift slowly on a blurred copy of themselves and blend from scene to scene.</figcaption></figure>
+  </div>
+  <p class="under">Made with Remotion on my PC from the demo article about tomatoes. The live demo above runs on a very small server, so it still uses the simpler, faster cut. Music and sounds are free for commercial use, see the <a href="https://github.com/Aarseniev/ai-content-factory/blob/main/motion/public/CREDITS.md">credits</a>.</p>
+</div></section>
+
 <section class="how" id="how"><div class="wrap">
   <h2 class="ts-title">From a link to a published video</h2>
   <div class="lanes">
@@ -62,7 +72,7 @@
     <div class="flow a"><b>Or it asks you</b>New articles in your blog feed are offered as topics</div>
     <div class="studio b"><b>Script</b>Claude uses only the linked pages and gives a quote for each sentence</div>
     <div class="studio c"><b>Fact check</b>Code compares quotes and numbers. Claude reads every sentence again</div>
-    <div class="studio d"><b>Video</b>Voice, pictures, subtitles word by word, cut with FFmpeg</div>
+    <div class="studio d"><b>Video</b>Voice, pictures, moving text, sound effects and music, made with Remotion</div>
     <div class="you e"><b>Approve</b>one tap, or answer with what to change</div>
     <div class="flow f"><b>Publish</b>at the next free time in your plan, to each channel once</div>
     <div class="flow g"><b>Keep the books</b>Status and links go back to your sheet</div>
@@ -101,7 +111,7 @@
 <section class="cost" id="cost"><div class="wrap">
   <div><h2 class="ts-title">Monthly running costs</h2><p>You pay these services directly, in your own accounts. Prices were checked in December 2026 and can change.</p></div>
   <table><tbody><tr><td>Claude, for 30 videos with a few new versions</td><td>under $1</td></tr><tr><td>Server with 4 GB of memory</td><td>about $8 to $25</td></tr><tr><td>Voice, subtitles, video and n8n on your server</td><td>$0</td></tr><tr><td>Telegram, Google Sheets, Pexels, YouTube and Instagram API</td><td>$0</td></tr></tbody></table>
-  <p class="stack"><b>Built with</b> n8n, Python, the Claude API, Kokoro for the voice, FFmpeg, Postgres, Docker Compose and Caddy for HTTPS.</p>
+  <p class="stack"><b>Built with</b> n8n, Python, the Claude API, Kokoro for the voice, Remotion and FFmpeg, Postgres, Docker Compose and Caddy for HTTPS.</p>
 </div></section>
 
 <section class="hire" id="hire"><div class="wrap">

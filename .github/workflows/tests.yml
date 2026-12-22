@@ -23,6 +23,19 @@ jobs:
       - run: pip install -r tests/requirements.txt
       - run: ruff check .
       - run: python -m pytest -q
+  motion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: {node-version: 22, cache: npm, cache-dependency-path: motion/package-lock.json}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.14", cache: pip}
+      - run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends ffmpeg fonts-noto-color-emoji
+      - run: pip install -r tests/requirements.txt
+      - run: cd motion && npm ci && npx eslint src && npx tsc && npx remotion browser ensure
+      - run: python tests/motion/edges.py
   stack:
     runs-on: ubuntu-latest
     timeout-minutes: 45
