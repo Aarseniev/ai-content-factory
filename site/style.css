@@ -78,12 +78,17 @@ thead th { font-weight: 650; }
 #steps .past { border-color: var(--green); color: var(--ink); }
 #live { grid-column: 1 / -1; margin: 0; min-height: 1.5em; font-weight: 600; }
 
-.lanes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem 2.5rem; margin-top: 3rem; position: relative; }
+.lanes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 3rem; counter-reset: step; }
+.lanes .lane { display: none; }
+.lanes div { counter-increment: step; }
+.lanes .flow.a { counter-increment: none; } /* the other way to start, so it shares number 1 */
+.lanes div::before { content: counter(step) ". n8n"; display: block; font-size: .9375rem; font-weight: 650; opacity: .75; margin-bottom: .35rem; }
+.lanes .you::before { content: counter(step) ". You"; } .lanes .studio::before { content: counter(step) ". Video studio"; }
+@media (max-width: 64rem) { .lanes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 36rem) { .lanes { grid-template-columns: 1fr; } }
 .lane { font-size: 1.35rem; font-weight: 650; margin: 0; padding-bottom: .6rem; }
 .lanes div { padding: 1rem 1.2rem; background: var(--pale); border-radius: 10px; line-height: 1.4; }
 .lanes div b { display: block; font-size: 1.1875rem; }
-.lanes .you { grid-column: 1; } .lanes .flow { grid-column: 2; } .lanes .studio { grid-column: 3; }
-.lane { grid-row: 1; } .a, .b { grid-row: 2; } .c { grid-row: 3; } .d { grid-row: 4; } .e, .f { grid-row: 5; } .g { grid-row: 6; }
 .lanes .studio:not(.lane) { background: var(--green); color: #fff; }
 .lanes .e { background: var(--yellow); }
 
@@ -142,11 +147,6 @@ footer { background: var(--deep); color: #dbe7e0; padding: 2.5rem 0; }
   #now { display: block; margin: .8rem 0 0; min-height: 5.5em; line-height: 1.4; }
   #text { height: 20rem; padding: 1.25rem; }
   #steps { grid-template-columns: 1fr 1fr; }
-  .lanes { grid-template-columns: 1fr; gap: .75rem; }
-  .lanes > * { grid-column: 1 !important; grid-row: auto !important; }
-  .lane { display: none; }
-  .lanes div::before { content: "n8n"; display: block; font-size: 1rem; }
-  .lanes .you::before { content: "You"; } .lanes .studio::before { content: "Video studio"; }
   .caught div, .wrongs dl div { grid-template-columns: 1fr; }
   .hire ol { columns: 1; }
   td:last-child { white-space: normal; }
